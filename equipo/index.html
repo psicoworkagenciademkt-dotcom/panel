@@ -10,48 +10,58 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:light;--negro:#000;--marino:#2f4156;--azul:#0039ec;--celeste:#6f96d1;--crema:#f3eeea;--blanco:#fff;
-    --suave:#5b6878;--linea:#e2dbd4;--rojo:#a3232b;--rojo-f:#fbe7e6;--ambar:#7d5600;--ambar-f:#fbf0d3}
+    --suave:#566374;--linea:#e2dbd4;--rojo:#a3232b;--ambar:#7d5600;--ro:#0039ec;--lu:#b8246b;--cande:#0a7560;--otra:#2f4156}
   *{box-sizing:border-box}
+  html{scroll-behavior:smooth} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{margin:0;background:var(--crema);color:var(--marino);font:500 14px/1.45 "DM Sans",system-ui,sans-serif}
-  a{color:var(--azul)} a:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+  a{color:var(--azul)} a:focus-visible,summary:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
   header{background:var(--negro);color:#fff}
   .ancho{max-width:1320px;margin:0 auto;padding:0 20px}
   header .ancho{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
   header img{height:26px;display:block} header .hoy{font-size:13px;opacity:.85}
-  h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:26px 0 4px;color:var(--negro)}
-  .sub{color:var(--suave);margin:0 0 18px}
-  .atencion{background:var(--blanco);border-radius:18px;padding:18px 20px;margin-bottom:18px}
-  .atencion h2{font-size:18px;margin:0 0 10px;color:var(--negro)}
-  .avisos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-  .avisos li{display:grid;grid-template-columns:86px 170px 1fr;gap:12px;align-items:baseline;border-radius:10px;padding:9px 12px}
-  .avisos .t{display:grid;gap:3px} .avisos .t span{display:block;padding-left:14px;position:relative} .avisos .t span::before{content:'';position:absolute;left:0;top:.5em;width:6px;height:6px;border-radius:50%;background:var(--ambar)} .avisos .t span.r::before{background:var(--rojo)}
-  .avisos li.r{background:var(--rojo-f)} .avisos li.a{background:var(--ambar-f)}
-  .avisos .n{font-weight:800;font-size:12.5px} .r .n{color:var(--rojo)} .a .n{color:var(--ambar)}
-  .avisos b{color:var(--negro)} .avisos a{color:inherit}
-  .bien{margin:0}
-  .tabla{display:grid;gap:10px;padding-bottom:50px}
-  .fila,.cab{display:grid;grid-template-columns:minmax(150px,1fr) minmax(170px,1.1fr) minmax(210px,1.6fr) minmax(210px,1.6fr) minmax(150px,1fr);gap:20px}
-  .cab{padding:0 20px;font-size:13px;font-weight:700;color:var(--suave)}
-  .cliente{background:var(--blanco);border-radius:18px;overflow:hidden}
-  .fila{padding:16px 20px;align-items:start}
-  .nombre{font-size:17px;font-weight:800;line-height:1.2;color:var(--negro)}
-  .chico{font-size:12.5px;color:var(--suave)}
-  .links{display:flex;gap:10px;margin-top:6px;font-size:12.5px;flex-wrap:wrap}
-  .etapa{font-weight:800;font-size:15px;color:var(--negro)}
-  .pasos{display:flex;gap:4px;margin:7px 0 5px} .pasos i{height:6px;flex:1;border-radius:3px;background:var(--linea)}
-  .pasos i.p{background:var(--celeste)} .pasos i.y{background:var(--azul)}
-  .rot{display:none;font-size:12.5px;font-weight:700;color:var(--suave);margin-bottom:3px}
-  .cosas{list-style:none;margin:0;padding:0;display:grid;gap:7px} .cosas b{color:var(--negro);font-weight:700}
-  .cosas .cuando{display:block;font-size:12.5px;color:var(--suave)} .cosas .tarde{color:var(--rojo);font-weight:700}
-  .per{display:inline-block;background:var(--marino);color:#fff;border-radius:6px;padding:0 6px;font-size:12px;font-weight:700;margin-right:5px}
-  .nada{color:var(--suave)}
-  details{border-top:1px solid var(--linea)} summary{cursor:pointer;padding:9px 20px;font-size:13px;font-weight:700;color:var(--azul)}
-  .piezas{overflow-x:auto;padding:0 20px 14px} table{border-collapse:collapse;width:100%;font-size:13px;min-width:560px}
-  th{text-align:left;color:var(--suave);font-weight:700} td,th{padding:5px 12px 5px 0;border-bottom:1px solid var(--linea);vertical-align:top}
-  .paso td{color:var(--rojo);font-weight:600}
+  h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:26px 0 18px;color:var(--negro)}
+  h2{font-size:21px;letter-spacing:-.01em;font-weight:800;margin:34px 0 12px;color:var(--negro)}
+  .suave,.nada{color:var(--suave)} .chico{font-size:12.5px;color:var(--suave)} .tarde{color:var(--rojo)!important;font-weight:700}
+  .p-ro{--p:var(--ro)} .p-lu{--p:var(--lu)} .p-cande{--p:var(--cande)} .p-otra{--p:var(--otra)}
+  .cara{flex:none;display:inline-grid;place-items:center;height:22px;min-width:22px;padding:0 8px;border-radius:11px;background:var(--p);color:#fff;font-size:12px;font-weight:800}
+
+  .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
+  .persona{background:var(--blanco);border-radius:18px;overflow:hidden}
+  .persona h3{margin:0;padding:12px 18px;background:var(--p);color:#fff;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
+  .persona h3 span{font-size:13px;font-weight:600}
+  .persona ul{list-style:none;margin:0;padding:6px 18px 12px} .persona li{padding:9px 0;border-bottom:1px solid var(--linea)} .persona li:last-child{border:0}
+  .persona li b{color:var(--negro)} .persona .nada{margin:0;padding:14px 18px}
+  .cli{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--marino);text-decoration:none} .cli::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)} .cli:hover{text-decoration:underline}
+
+  .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .dia{background:var(--blanco);border-radius:14px;padding:10px;min-width:0} .dia h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--negro)} .dia.hoy{outline:2px solid var(--azul)}
+  .sale{border-left:5px solid var(--c);background:var(--crema);border-radius:4px 8px 8px 4px;padding:6px 8px;margin-top:6px;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
+  .sale b{display:block;color:var(--negro);font-size:12px} .est{display:block;font-weight:700;font-size:12px;margin-top:3px} .est.ok{color:var(--cande)} .est.mano{color:var(--azul)} .est.no{color:var(--ambar)}
+
+  .tabla{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
+  .cliente{background:var(--blanco);border-radius:18px;overflow:hidden;scroll-margin-top:14px}
+  .tapa{background:var(--c);color:var(--t);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+  .tapa h3{margin:0;font-size:20px;font-weight:800;line-height:1.15} .tapa p{margin:2px 0 0;font-size:12.5px;font-weight:600} .tapa a{color:inherit;font-size:13px;font-weight:700} .links{display:flex;gap:12px}
+  .cuerpo{padding:16px 20px}
+  .vias{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 6px;padding:0;list-style:none;text-align:center}
+  .vias li{position:relative;font-size:12px;line-height:1.2;color:var(--suave);font-weight:600} .vias li+li::before{content:'';position:absolute;height:3px;background:var(--linea);top:17px;left:calc(-50% + 21px);right:calc(50% + 21px)}
+  .vias i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 5px;border-radius:50%;border:2px solid var(--linea);font-size:15px;font-weight:800;color:var(--suave)}
+  .vias .si i{background:var(--c);border-color:var(--c);color:var(--t)} .vias .si{color:var(--negro);font-weight:700}
+  .avance{margin:14px 0 0} .barra{display:flex;gap:2px;height:12px} .barra i{border-radius:4px;min-width:6px} .hecha{background:var(--azul)} .haciendo{background:var(--celeste)} .espera{background:#e0a92e} .suelta{background:#b9b2ab}
+  .leyenda{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px;font-size:12.5px} .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
+  .dos{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:18px} .dos h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--negro)}
+  .cosas{list-style:none;margin:0;padding:0;display:grid;gap:9px} .cosas li{display:flex;gap:8px;align-items:flex-start} .cosas b{color:var(--negro);font-weight:700} .cosas .cuando{display:block;font-size:12.5px;color:var(--suave)}
+  .prox{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea)} .prox b{color:var(--negro)}
+  details{border-top:1px solid var(--linea)} summary{cursor:pointer;padding:11px 20px;font-size:13px;font-weight:700;color:var(--azul)}
+  .piezas{overflow-x:auto;padding:0 20px 14px} table{border-collapse:collapse;width:100%;font-size:13px;min-width:540px}
+  th{text-align:left;color:var(--suave);font-weight:700} td,th{padding:6px 12px 6px 0;border-bottom:1px solid var(--linea);vertical-align:top}
+  .atencion{background:var(--blanco);border-radius:18px;padding:6px 20px;margin-bottom:50px} .atencion ul{list-style:none;margin:0;padding:0}
+  .atencion>ul>li{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea)} .atencion>ul>li:last-child{border:0}
+  .atencion li li{padding:2px 0 2px 16px;position:relative} .atencion li li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:#e0a92e} .atencion li li.r::before{background:var(--rojo)}
   .msj{padding:60px 0;text-align:center;color:var(--suave)}
-  @media (max-width:980px){.cab{display:none}.fila{grid-template-columns:1fr 1fr;gap:16px}.rot{display:block}.fila>:first-child{grid-column:1/-1}}
-  @media (max-width:600px){.ancho{padding-left:14px;padding-right:14px}.fila{grid-template-columns:1fr;padding:16px}.avisos li{grid-template-columns:1fr;gap:1px}summary{padding:10px 16px}.piezas{padding:0 16px 14px}}
+  @media (max-width:1100px){.tabla{grid-template-columns:1fr}.semana{grid-template-columns:repeat(4,1fr)}}
+  @media (max-width:820px){.personas{grid-template-columns:1fr}.semana{grid-template-columns:1fr}}
+  @media (max-width:600px){.ancho{padding-left:14px;padding-right:14px}.cuerpo{padding:14px 16px}.tapa{padding:13px 16px}.dos{grid-template-columns:1fr}.vias li{font-size:11px}.atencion{padding:4px 16px}.atencion>ul>li{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
 <body>
@@ -60,7 +70,7 @@
 <script>
 const DATOS_URL = 'https://script.google.com/macros/s/AKfycbzi9nAHjAK4QIrX8c3HhHljuCQ_AF6Bde_puENTL0vSVX_J5_RShhg-T63LRfqL-PeFqg/exec';
 const DIAS_AVISO_ESTRATEGIA = 12, DIAS_URGE_ESTRATEGIA = 5; // días hábiles de contenido que quedan
-const ETAPAS = ['', 'Estrategia', 'Revisión de la clienta', 'Edición', 'Entrega', 'Publicación'];
+const ETAPAS = ['Sin estado', 'Estrategia', 'Revisión de la clienta', 'Edición', 'Entrega', 'Publicación'];
 const DIAS = ['dom','lun','mar','mié','jue','vie','sáb'], MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const parse = s => { const [a,m,d] = s.split('-').map(Number); return new Date(a, m-1, d); };
@@ -68,12 +78,16 @@ const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
 const masDias = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
 let HOY = iso(new Date());
 const corta = s => { const d = parse(s); return s === HOY ? 'hoy' : s === masDias(HOY,1) ? 'mañana' : DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1); };
-const dm = s => { const d = parse(s); return d.getDate()+'/'+(d.getMonth()+1); };
 const el = s => /^(hoy|mañana)$/.test(corta(s)) ? corta(s) : 'el '+corta(s);
 const plural = (n,u,v) => n+' '+(n===1?u:v);
 const min = L => L.filter(Boolean).sort()[0] || '';
-const tit = p => '“'+(p.titulo.split('\n')[0].slice(0,70) || 'Sin título')+'”';
+const linea1 = p => p.titulo.split('\n')[0].trim() || 'Sin título';
+const tit = p => '“'+linea1(p).slice(0,70)+'”';
+const esStory = p => /stor|histor/i.test(p.tipo);
 const tipo = t => /reel/i.test(t) ? ['portada de reel','portadas de reels'] : /carrusel/i.test(t) ? ['carrusel','carruseles'] : /stor|histor/i.test(t) ? ['historia','historias'] : ['pieza','piezas'];
+const clase = n => 'p-'+({ro:'ro',lu:'lu',cande:'cande'}[String(n).toLowerCase()] || 'otra');
+// Blanco o negro, lo que mejor se lea sobre el color de la clienta
+const texto = hex => { const m = /^#(..)(..)(..)$/.exec(hex||''); if(!m) return '#fff'; const [r,g,b] = m.slice(1).map(x=>{ x = parseInt(x,16)/255; return x<=.04045 ? x/12.92 : ((x+.055)/1.055)**2.4; }), l = .2126*r+.7152*g+.0722*b; return 1.05/(l+.05) >= (l+.05)/.05 ? '#fff' : '#000'; };
 
 function habiles(desde, hasta, feriados){
   let n = 0;
@@ -81,30 +95,40 @@ function habiles(desde, hasta, feriados){
   return n;
 }
 
-// Qué pasa con una clienta: etapa, lo nuestro, lo de ella y los avisos. Todo sale de su calendario.
+// En qué está una pieza de etapa 3: 'espera' su material, 'hecha' (falta que Ro la suba), 'mirar', 'pendiente' o 'suelta' (no está en la planilla)
+function trabajo(p, c){
+  if(p.etapa !== 3 || p.sugerida) return '';
+  if(p.material) return 'espera';
+  if(!c.hayTareas) return 'pendiente';
+  return p.tarea ? p.tarea.estado : 'suelta';
+}
+
+// Qué pasa con una clienta. Sale de su calendario y de la planilla de Lu y Cande.
 function mirar(c){
   const P = c.piezas.slice().sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0), V = P.filter(p=>p.fecha>=HOY), en = e => V.filter(p=>p.etapa===e);
   const ella = c.pack < 3, avisos = [], nos = [], suyo = [];
   const av = (nivel, texto) => avisos.push({nivel, texto});
-  const e2 = en(2), e3 = en(3), e4 = en(4), e5 = en(5), espera = e3.filter(p=>p.material), listas = e3.filter(p=>!p.material);
+  const e2 = en(2), e3 = en(3), e4 = en(4), T = k => e3.filter(p=>trabajo(p,c)===k);
+  const espera = T('espera'), hechas = T('hecha'), ver = T('mirar'), pend = T('pendiente'), sueltas = T('suelta');
+  const quien = p => p.tarea ? p.tarea.quien : p.quien, plazo = p => (p.tarea && p.tarea.limite) || p.edicion || '';
+  const primera = L => 'La primera sale '+el(L[0].fecha);
 
-  const etapas = e2.length || e3.length ? [e2.length&&2, e3.length&&3].filter(Boolean) : e4.length ? [4] : [1];
-  const taller = V.filter(p=>etapas.includes(p.etapa));
-
-  // --- Contenido que queda ---
+  // --- Lo nuestro ---
   const ultima = V.length ? V[V.length-1].fecha : '', quedan = ultima ? habiles(HOY, ultima, c.feriados) : 0;
-  const e1 = V.filter(p=>p.etapa<=1);
-  if(e1.length) nos.push({quien:'Ro', que:'Terminar la estrategia ('+plural(e1.length,'pieza','piezas')+' en etapa 1)', cuando:'La primera sale '+el(e1[0].fecha), f:e1[0].fecha});
-  if(quedan <= DIAS_AVISO_ESTRATEGIA) nos.push({quien:'Ro', que:'Preparar la próxima estrategia', cuando: ultima ? 'Hay contenido cargado hasta '+el(ultima) : 'No hay contenido cargado', f:HOY});
-  if(!ultima) av('r','No hay contenido cargado de hoy en adelante.');
-  else if(quedan <= DIAS_URGE_ESTRATEGIA) av('r','El contenido cargado termina '+el(ultima)+' y todavía no hay nada para después.');
-
-  // --- Edición ---
+  const e1 = V.filter(p=>p.etapa===1);
+  if(hechas.length) nos.push({quien:'Ro', n:hechas.length, que:'Subir '+plural(hechas.length,'pieza ya hecha','piezas ya hechas')+' y '+(hechas.length===1?'pasarla':'pasarlas')+' a etapa 4', cuando:primera(hechas), f:hechas[0].fecha});
+  if(ver.length) nos.push({quien:'Ro', n:ver.length, que:'Mirar '+plural(ver.length,'pieza','piezas'), cuando:primera(ver), f:ver[0].fecha});
+  if(sueltas.length) nos.push({quien:'Ro', n:sueltas.length, que:plural(sueltas.length,'pieza','piezas')+' en edición sin tarea en la planilla', cuando:primera(sueltas), f:sueltas[0].fecha});
+  if(e1.length) nos.push({quien:'Ro', n:e1.length, que:'Terminar la estrategia de '+plural(e1.length,'pieza','piezas'), cuando:primera(e1), f:e1[0].fecha});
+  if(quedan <= DIAS_AVISO_ESTRATEGIA) nos.push({quien:'Ro', n:1, que:'Preparar la próxima estrategia', cuando: ultima ? 'Hay contenido cargado hasta '+el(ultima) : 'No hay contenido cargado', f: ultima || HOY});
   const G = {};
-  listas.forEach(p => { const [u,v] = tipo(p.tipo), k = p.quien+'|'+u; (G[k] = G[k] || {quien:p.quien,u,v,L:[]}).L.push(p); });
-  Object.values(G).forEach(g => { const f = min(g.L.map(p=>p.edicion)); nos.push({quien:g.quien, que:'Editar '+plural(g.L.length,g.u,g.v), cuando: f ? (g.L.length>1?'La primera, ':'Para ')+el(f) : '', tarde: f && f < HOY, f:f||g.L[0].fecha}); });
-  if(espera.length) nos.push({que:plural(espera.length,'pieza','piezas')+' en espera de su material', cuando:'', espera:1, f:'9'});
-  if(!ella && e5.length) nos.push({que:'Publicar '+plural(e5.length,'pieza lista','piezas listas'), cuando:'La próxima sale '+el(e5[0].fecha), f:e5[0].fecha});
+  pend.forEach(p => { const [u,v] = tipo(p.tipo), k = quien(p)+'|'+u; (G[k] = G[k] || {quien:quien(p),u,v,L:[]}).L.push(p); });
+  Object.values(G).forEach(g => { const f = min(g.L.map(plazo)); nos.push({quien:g.quien, n:g.L.length, que:'Hacer '+plural(g.L.length,g.u,g.v), cuando: f ? (f<HOY?'Era para ':'Para ')+el(f) : primera(g.L), tarde: f && f < HOY, f:f||g.L[0].fecha}); });
+  (c.otras||[]).forEach(t => nos.push({quien: t.estado==='mirar' ? 'Ro' : t.quien, n:1, que:(t.estado==='mirar'?'Mirar: ':'')+t.titulo, cuando: t.limite ? (t.limite<HOY?'Era para ':'Para ')+el(t.limite) : '', tarde: t.limite && t.limite<HOY, f:t.limite||'8'}));
+  const mano = ella ? [] : V.filter(p=>p.momento && p.etapa>=4 && !p.sugerida && p.fecha<=masDias(HOY,6));
+  mano.forEach(p => nos.push({mano:1, que:'Subir en el momento '+tit(p), cuando:corta(p.fecha)[0].toUpperCase()+corta(p.fecha).slice(1)+(p.horario?' · '+p.horario.toLowerCase():''), f:p.fecha}));
+  const E = {}; espera.forEach(p => { const q = p.tarea && p.tarea.estado==='hecha' ? '' : quien(p); (E[q] = E[q] || []).push(p); });
+  Object.entries(E).forEach(([q,L]) => nos.push({quien:q, espera:1, que:q ? plural(L.length,'pieza','piezas')+' en pausa: falta el material de la clienta' : plural(L.length,'pieza','piezas')+' con la portada lista: falta el video de la clienta', cuando:primera(L), f:'9'}));
 
   // --- Lo que le toca a ella ---
   const pide = (L, que) => { if(!L.length) return; const f = min(L.map(p=>p.limite)); suyo.push({que, cuando: f ? (f < HOY ? 'Se venció '+el(f) : 'Hasta '+el(f)) : '', tarde: f && f < HOY, f:f||'8'}); };
@@ -112,59 +136,90 @@ function mirar(c){
   const vid = espera.filter(p=>p.material==='video'), fot = espera.filter(p=>p.material==='fotos');
   pide(vid, 'Mandar '+plural(vid.length,'video','videos'));
   pide(fot, 'Mandar fotos para '+plural(fot.length,'pieza','piezas'));
-  const rev = ella ? e4.filter(p=>!p.limite || p.limite>=HOY) : e4;
+  // Las que se suben en el momento se quedan en etapa 4 aunque estén aprobadas
+  const revisa = e4.filter(p=>!p.momento && !p.sugerida), rev = ella ? revisa.filter(p=>!p.limite || p.limite>=HOY) : revisa;
   pide(rev, 'Revisar '+plural(rev.length,'pieza entregada','piezas entregadas'));
-  const sube = ella ? V.filter(p=>p.etapa>=4) : [];
+  const sube = V.filter(p=>p.etapa>=4 && (ella || p.sugerida));
   if(sube.length) suyo.push({que:'Subir '+plural(sube.length,'pieza','piezas'), cuando:'La próxima sale '+el(sube[0].fecha), f:sube[0].fecha});
 
-  // --- Avisos ---
+  // --- Para revisar: solo lo que de verdad está fuera de lugar ---
   const varias = (L, nivel, uno, muchas) => { if(L.length === 1) av(nivel, uno(L[0])); else if(L.length) av(nivel, muchas(L)); };
-  const pasadas = P.filter(p=>p.fecha<HOY && p.etapa<5);
-  varias(pasadas, ella?'a':'r', p=>tit(p)+' tenía fecha '+el(p.fecha)+' y no figura en etapa 5. '+(ella?'Confirmar si la subió.':'Confirmar si salió.'), L=>L.length+' piezas ya pasaron su fecha y no figuran en etapa 5 (la primera, '+corta(L[0].fecha)+'). '+(ella?'Confirmar si las subió.':'Confirmar si salieron.'));
+  if(!ultima) av('r','No hay contenido cargado de hoy en adelante.');
+  else if(quedan <= DIAS_URGE_ESTRATEGIA) av('r','El contenido cargado termina '+el(ultima)+' y todavía no hay nada para después.');
+  const pasadas = P.filter(p=>p.fecha<HOY && p.etapa<5 && !p.sugerida && !(p.etapa===4 && (ella || p.momento)));
+  varias(pasadas,'a',p=>tit(p)+' tenía fecha '+el(p.fecha)+' y en el calendario sigue en etapa '+p.etapa+'.',L=>L.length+' piezas ya pasaron su fecha y en el calendario no están en etapa 5: '+L.map(p=>tit(p)+' ('+corta(p.fecha)+')').join(', ')+'.');
   const pronto = masDias(HOY,2);
-  V.filter(p=>p.fecha<=pronto && p.etapa<4).forEach(p=>av('r',tit(p)+' sale '+el(p.fecha)+' y sigue en '+(ETAPAS[p.etapa]||'etapa sin cargar').toLowerCase()+(p.material?', sin su material':'')+'.'));
-  if(!ella) V.filter(p=>p.fecha<=masDias(HOY,1) && p.etapa===4).forEach(p=>av('r',tit(p)+' sale '+el(p.fecha)+' y falta que la clienta la apruebe.'));
-  const urge = p => p.fecha <= pronto;
-  const vencio = (L, que) => { L = L.filter(p=>p.limite && p.limite<HOY && !urge(p)); if(L.length) av('r','Se venció el plazo de la clienta para '+que(L.length)+' ('+corta(min(L.map(p=>p.limite)))+').'); };
+  V.filter(p=>p.fecha<=pronto && p.etapa<4 && !p.sugerida).forEach(p=>{ const t = trabajo(p,c);
+    if(t==='hecha') av('a',tit(p)+' sale '+el(p.fecha)+': ya está hecha, falta subirla.');
+    else av('r',tit(p)+' sale '+el(p.fecha)+' y en el calendario sigue en etapa '+p.etapa+(t==='espera'?', sin el material de la clienta':'')+'.'); });
+  if(!ella) V.filter(p=>p.fecha<=masDias(HOY,1) && p.etapa===4 && !p.momento && !p.sugerida).forEach(p=>av('r',tit(p)+' sale '+el(p.fecha)+' y falta que la clienta la apruebe.'));
+  const vencio = (L, que) => { L = L.filter(p=>p.limite && p.limite<HOY && p.fecha>pronto); if(L.length) av('a','Se le venció el plazo a la clienta para '+que(L.length)+' ('+corta(min(L.map(p=>p.limite)))+').'); };
   vencio(e2, n=>'aprobar '+plural(n,'idea','ideas')); vencio(espera, n=>'mandar el material de '+plural(n,'pieza','piezas'));
-  if(!ella) vencio(e4, n=>'revisar '+plural(n,'pieza','piezas'));
-  const atras = listas.filter(p=>p.edicion && p.edicion<HOY && !urge(p));
-  varias(atras,'r',p=>'La edición de '+tit(p)+' tenía que estar lista '+el(p.edicion)+'.',L=>L.length+' ediciones tenían que estar listas (la primera, '+corta(min(L.map(p=>p.edicion)))+').');
-  varias(espera.filter(p=>!urge(p) && !(p.limite && p.limite<HOY) && habiles(HOY,p.fecha,c.feriados)<=3),'a',p=>'Falta su material para '+tit(p)+', que sale '+el(p.fecha)+'.',L=>'Falta su material para '+L.length+' piezas que salen pronto (la primera, '+corta(L[0].fecha)+').');
-  varias(e3.filter(p=>p.sinCaption),'a',p=>tit(p)+' está en edición y no tiene el guion o texto cargado.',L=>L.length+' piezas están en edición y no tienen el guion o texto cargado.');
-  varias(V.filter(p=>p.etapa>=3 && p.sinCopy && !/stor|histor/i.test(p.tipo)),'a',p=>tit(p)+' ('+corta(p.fecha)+') no tiene el copy cargado.',L=>L.length+' piezas no tienen el copy cargado (la primera, '+corta(L[0].fecha)+').');
+  if(!ella) vencio(revisa, n=>'revisar '+plural(n,'pieza','piezas'));
+  varias(pend.filter(p=>plazo(p) && plazo(p)<HOY && p.fecha>pronto),'a',p=>quien(p)+' tenía '+tit(p)+' para '+el(plazo(p))+' y sigue pendiente.',L=>L.length+' tareas ya pasaron su fecha y siguen pendientes: '+L.map(p=>tit(p)+' ('+quien(p)+')').join(', ')+'.');
+  varias(pend.filter(p=>p.sinCaption),'a',p=>tit(p)+' está para hacer y no tiene el guion o texto cargado.',L=>L.length+' piezas están para hacer y no tienen el guion o texto cargado.');
+  varias(e4.filter(p=>p.sinCopy && !esStory(p)),'a',p=>tit(p)+' ('+corta(p.fecha)+') está entregada y no tiene el copy cargado.',L=>L.length+' piezas entregadas no tienen el copy cargado: '+L.map(tit).join(', ')+'.');
   varias(V.filter(p=>!p.etapa),'a',p=>tit(p)+' no tiene el estado cargado.',L=>L.length+' piezas no tienen el estado cargado.');
 
-  const orden = (a,b)=>a.f<b.f?-1:a.f>b.f?1:0;
-  return {c, etapas, taller, nos:nos.sort(orden), suyo:suyo.sort(orden), avisos:avisos.sort((a,b)=>(a.nivel==='r'?0:1)-(b.nivel==='r'?0:1)), prox:V[0], V, lista:pasadas.concat(V), ella};
+  const orden = (a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:0;
+  return {c, ella, V, nos:nos.sort(orden), suyo:suyo.sort(orden), avisos:avisos.sort((a,b)=>(a.nivel==='r'?0:1)-(b.nivel==='r'?0:1)), cuenta:[1,2,3,4,5].map(e=>en(e).length),
+    avance:[['hecha',hechas.length+ver.length,hechas.length+ver.length===1?'hecha, por subir':'hechas, por subir'],['haciendo',pend.length,'por hacer'],['espera',espera.length,espera.length===1?'espera material de ella':'esperan material de ella'],['suelta',sueltas.length,'sin tarea en la planilla']].filter(x=>x[1])};
+}
+
+// Cómo está una pieza, en pocas palabras
+function estado(p, c){
+  const ella = c.pack < 3, t = trabajo(p,c), q = p.tarea ? p.tarea.quien : c.hayTareas ? '' : p.quien;
+  if(p.fecha<HOY && (p.etapa===5 || (p.etapa===4 && (ella || p.momento || p.sugerida)))) return ['ok', p.etapa===5 ? 'Publicada' : ella || p.sugerida ? 'La subía la clienta' : 'Se subía en el momento'];
+  if(p.sugerida) return ['mano','La sube la clienta'];
+  if(p.etapa>=4 && ella) return ['ok','Entregada, la sube la clienta'];
+  if(p.etapa>=4 && p.momento) return ['mano','Se sube en el momento'];
+  if(p.etapa===5) return ['ok','Lista'];
+  if(p.etapa===4) return ['no','Falta que la apruebe'];
+  if(t==='hecha') return ['mano','Hecha por '+q+', falta subirla'];
+  if(t==='mirar') return ['mano','Para que la mire Ro'];
+  if(t==='espera') return ['no', p.material==='video' ? 'Falta el video de ella' : 'Faltan fotos de ella'];
+  if(t==='pendiente') return ['no', q ? 'La tiene '+q : 'En edición'];
+  if(t==='suelta') return ['no','Sin tarea en la planilla'];
+  return ['no', p.etapa===2 ? 'Falta que apruebe la idea' : ETAPAS[p.etapa]];
 }
 
 let CL = [];
 const abiertas = new Set();
 function render(){
-  const M = CL.map(x => ({x, m: x.resumen ? mirar(x.resumen) : null}));
-  const avisos = M.flatMap(({x,m}) => x.error ? [{nivel:'r',texto:'No pude leer su calendario ahora. '+(m?'Lo que se ve es la última copia.':'Probá de nuevo en un rato.'),s:x.sigla,n:x.nombre}] : []).concat(M.flatMap(({x,m}) => m ? m.avisos.map(a=>({...a,s:x.sigla,n:x.nombre})) : []));
-  avisos.sort((a,b)=>(a.nivel==='r'?0:1)-(b.nivel==='r'?0:1));
-  const grupos = []; avisos.forEach(a => { let g = grupos.find(x=>x.s===a.s); if(!g) grupos.push(g = {s:a.s, n:a.n, nivel:a.nivel, L:[]}); g.L.push(a); });
-  const peso = m => !m ? 9 : m.avisos.some(a=>a.nivel==='r') ? 0 : m.avisos.length ? 1 : 2;
-  M.sort((a,b)=>peso(a.m)-peso(b.m));
+  const M = CL.map(x => ({x, m: x.resumen ? mirar(x.resumen) : null})), L = M.filter(z=>z.m);
+  const color = c => /^#[0-9a-f]{6}$/i.test(c.color||'') ? c.color : '#2f4156', tono = c => 'style="--c:'+color(c)+';--t:'+texto(color(c))+'"';
   const d = parse(HOY);
   document.getElementById('hoy').textContent = DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+(CL.some(x=>x.leyendo)?' · actualizando…':' · actualizado');
-  const cosas = (L, nada) => L.length ? '<ul class="cosas">'+L.map(t=>'<li>'+(t.quien?'<span class="per">'+esc(t.quien)+'</span>':'')+(t.espera?esc(t.que):'<b>'+esc(t.que)+'</b>')+(t.cuando?'<span class="cuando'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</li>').join('')+'</ul>' : '<span class="nada">'+nada+'</span>';
+  const cara = q => q ? '<span class="cara '+clase(q)+'">'+esc(q)+'</span>' : '';
+  const cosas = (T, nada) => T.length ? '<ul class="cosas">'+T.map(t=>'<li>'+cara(t.quien)+'<div>'+(t.espera?esc(t.que):'<b>'+esc(t.que)+'</b>')+(t.cuando?'<span class="cuando'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</div></li>').join('')+'</ul>' : '<span class="nada">'+nada+'</span>';
   const link = (u,t) => /^https:\/\//.test(u||'') ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>' : '';
+  const cli = c => '<a class="cli" '+tono(c)+' href="#c-'+esc(c.sigla)+'">'+esc(c.nombre)+'</a>';
+
+  const personas = ['Ro','Lu','Cande'].map(q => {
+    const T = L.flatMap(({m}) => m.nos.filter(t=>t.quien===q).map(t=>({...t,c:m.c}))).sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:1), n = T.reduce((s,t)=>s+(t.n||0),0);
+    return '<section class="persona '+clase(q)+'"><h3>'+q+'<span>'+(n?plural(n,'cosa por hacer','cosas por hacer'):'al día')+'</span></h3>'+(T.length?'<ul>'+T.map(t=>'<li>'+cli(t.c)+'<div>'+(t.espera?'<span class="suave">'+esc(t.que)+'</span>':'<b>'+esc(t.que)+'</b>')+'</div>'+(t.cuando?'<div class="chico'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</div>':'')+'</li>').join('')+'</ul>':'<p class="nada">'+(L.length<M.length?'Leyendo…':'No tiene nada pendiente.')+'</p>')+'</section>';
+  }).join('');
+
+  const semana = [0,1,2,3,4,5,6].map(i => { const f = masDias(HOY,i), S = L.flatMap(({m})=>m.V.filter(p=>p.fecha===f).map(p=>({p,c:m.c})));
+    return '<div class="dia'+(i?'':' hoy')+'"><h3>'+(i<2?corta(f)[0].toUpperCase()+corta(f).slice(1)+' '+f.slice(8).replace(/^0/,'')+'/'+Number(f.slice(5,7)):corta(f))+'</h3>'+(S.length?S.map(({p,c})=>{ const [k,t] = estado(p,c); return '<div class="sale" '+tono(c)+'><b>'+esc(c.nombre)+'</b>'+esc(linea1(p))+'<span class="est '+k+'">'+esc(t)+'</span></div>'; }).join(''):'<span class="chico">No sale nada</span>')+'</div>'; }).join('');
+
+  const tarjetas = M.map(({x,m}) => {
+    if(!m) return '<article class="cliente" id="c-'+esc(x.sigla)+'"><div class="cuerpo"><b>'+esc(x.nombre)+'</b><div class="nada">'+(x.error?'No se pudo leer.':'Leyendo su calendario…')+'</div></div></article>';
+    const c = m.c, p = m.V[0], total = m.avance.reduce((s,a)=>s+a[1],0), lista = c.piezas.slice().sort((a,b)=>a.fecha<b.fecha?-1:1);
+    return '<article class="cliente" id="c-'+esc(x.sigla)+'" '+tono(c)+'><div class="tapa"><div><h3>'+esc(c.nombre)+'</h3><p>Pack '+c.pack+' · '+(m.ella?'publica la clienta':'publicamos nosotras')+'</p></div><div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div></div><div class="cuerpo">'+
+    '<ol class="vias">'+m.cuenta.map((n,i)=>'<li class="'+(n?'si':'')+'"><i>'+n+'</i>'+['Estrategia','La revisa ella','Edición','Entrega','Publicación'][i]+'</li>').join('')+'</ol>'+
+    (total?'<div class="avance"><div class="barra">'+m.avance.map(a=>'<i class="'+a[0]+'" style="flex:'+a[1]+'"></i>').join('')+'</div><div class="leyenda">'+m.avance.map(a=>'<span><i class="'+a[0]+'"></i>'+a[1]+' '+a[2]+'</span>').join('')+'</div></div>':'')+
+    '<div class="dos"><div><h4>Nos toca a nosotras</h4>'+cosas(m.nos,'Nada por ahora.')+'</div><div><h4>Le toca a la clienta</h4>'+cosas(m.suyo,'Nada por ahora.')+'</div></div>'+
+    '<p class="prox">'+(p?'Próxima: <b>'+esc(corta(p.fecha))+'</b>, '+esc(linea1(p))+' <span class="suave">('+esc(estado(p,c)[1].toLowerCase().replace(/\b(lu|cande|ro)\b/g,s=>s[0].toUpperCase()+s.slice(1)))+')</span>':'<span class="nada">No hay nada cargado de hoy en adelante.</span>')+'</p></div>'+
+    (lista.length?'<details data-s="'+esc(x.sigla)+'"'+(abiertas.has(x.sigla)?' open':'')+'><summary>Ver las piezas una por una</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Tipo</th><th>Etapa</th><th>Cómo está</th></tr></thead><tbody>'+lista.map(p=>{ const [k,t] = estado(p,c); return '<tr><td>'+esc(corta(p.fecha))+'</td><td>'+esc(linea1(p))+'</td><td>'+esc(p.tipo)+'</td><td>'+(p.etapa||'–')+'</td><td><span class="est '+k+'">'+esc(t)+'</span></td></tr>'; }).join('')+'</tbody></table></div></details>':'')+'</article>';
+  }).join('');
+
+  const A = M.map(({x,m}) => ({c:m?m.c:{sigla:x.sigla,nombre:x.nombre}, L:(x.error?[{nivel:'r',texto:'No pude leer su calendario ahora. '+(m?'Lo que se ve es la última copia.':'Probá de nuevo en un rato.')}]:[]).concat(m&&m.c.hayTareas===false?[{nivel:'a',texto:'No pude leer la planilla de Lu y Cande: lo que tiene cada una puede no estar al día.'}]:[], m?m.avisos:[])})).filter(g=>g.L.length);
   const y = scrollY;
-  document.getElementById('app').innerHTML = '<h1>Cómo viene cada clienta</h1><p class="sub">En qué etapa está, qué nos toca a nosotras y qué le toca a ella. Las que necesitan atención aparecen primero.</p>'+
-  '<section class="atencion"><h2>'+(avisos.length?'Atención · '+avisos.length:'Atención')+'</h2>'+(avisos.length?'<ul class="avisos">'+grupos.map(g=>'<li class="'+g.nivel+'"><span class="n">'+(g.nivel==='r'?'⚠ Urgente':'● Revisar')+'</span><a href="#c-'+esc(g.s)+'"><b>'+esc(g.n)+'</b></a><div class="t">'+g.L.map(a=>'<span class="'+a.nivel+'">'+esc(a.texto)+'</span>').join('')+'</div></li>').join('')+'</ul>':'<p class="bien">'+(M.some(z=>!z.m)?'Leyendo los calendarios…':'✓ Todo en orden por ahora.')+'</p>')+'</section>'+
-  '<div class="tabla"><div class="cab"><span>Clienta</span><span>Etapa</span><span>Nos toca a nosotras</span><span>Le toca a la clienta</span><span>Próxima publicación</span></div>'+
-  M.map(({x,m}) => { if(!m) return '<article class="cliente" id="c-'+esc(x.sigla)+'"><div class="fila"><div class="nombre">'+esc(x.nombre)+'</div><div class="nada">'+(x.error?'No se pudo leer.':'Leyendo su calendario…')+'</div></div></article>';
-    const e = m.etapas, c = m.c;
-    return '<article class="cliente" id="c-'+esc(x.sigla)+'"><div class="fila"><div><div class="nombre">'+esc(c.nombre)+'</div><div class="chico">Pack '+c.pack+' · '+(m.ella?'publica la clienta':'publicamos nosotras')+'</div><div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div></div>'+
-    '<div><div class="etapa">'+(e.length>1?'Etapas '+e.join(' y '):'Etapa '+e[0])+' · '+e.map(n=>ETAPAS[n]).join(' y ')+'</div><div class="pasos">'+[1,2,3,4,5].map(n=>'<i class="'+(e.includes(n)?'y':n<Math.min(...e)?'p':'')+'"></i>').join('')+'</div><div class="chico">'+(m.taller.length?plural(m.taller.length,'pieza','piezas')+', del '+dm(m.taller[0].fecha)+' al '+dm(m.taller[m.taller.length-1].fecha):'Ideando lo que sigue')+'</div></div>'+
-    '<div><div class="rot">Nos toca a nosotras</div>'+cosas(m.nos,'Nada por ahora.')+'</div><div><div class="rot">Le toca a la clienta</div>'+cosas(m.suyo,'Nada por ahora.')+'</div>'+
-    '<div><div class="rot">Próxima publicación</div>'+(m.prox?'<b>'+esc(corta(m.prox.fecha))+'</b><div>'+esc(m.prox.titulo.split('\n')[0])+'</div><div class="chico">'+esc(m.prox.tipo)+' · '+esc((ETAPAS[m.prox.etapa]||'sin estado').toLowerCase())+'</div>':'<span class="nada">No hay nada cargado.</span>')+'</div></div>'+
-    (m.lista.length?'<details data-s="'+esc(x.sigla)+'"'+(abiertas.has(x.sigla)?' open':'')+'><summary>Ver '+plural(m.lista.length,'pieza','piezas')+' una por una</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Tipo</th><th>Etapa</th><th>Falta</th></tr></thead><tbody>'+m.lista.map(p=>'<tr'+(p.fecha<HOY?' class="paso"':'')+'><td>'+esc(corta(p.fecha))+'</td><td>'+esc(p.titulo.split('\n')[0])+'</td><td>'+esc(p.tipo)+'</td><td>'+(p.etapa||'–')+'</td><td>'+(p.material==='video'?'Su video':p.material==='fotos'?'Sus fotos':p.fecha<HOY?'Confirmar si salió':'')+'</td></tr>').join('')+'</tbody></table></div></details>':'')+'</article>'; }).join('')+'</div>';
+  document.getElementById('app').innerHTML = '<h1>Cómo viene cada clienta</h1><div class="personas">'+personas+'</div><h2>Qué sale estos 7 días</h2><div class="semana">'+semana+'</div><h2>Clienta por clienta</h2><div class="tabla">'+tarjetas+'</div><h2>Para revisar</h2><section class="atencion">'+
+    (A.length?'<ul>'+A.map(g=>'<li>'+cli(g.c)+'<ul>'+g.L.map(a=>'<li class="'+a.nivel+'">'+esc(a.texto)+'</li>').join('')+'</ul></li>').join('')+'</ul>':'<p>'+(L.length<M.length?'Leyendo los calendarios…':'Todo en orden por ahora.')+'</p>')+'</section>';
   document.querySelectorAll('details').forEach(x=>x.addEventListener('toggle',()=>x.open?abiertas.add(x.dataset.s):abiertas.delete(x.dataset.s)));
-  scrollTo(0,y);
+  scrollTo({top:y,behavior:'instant'});
 }
 
 // Muestra la última copia guardada y después relee cada calendario
