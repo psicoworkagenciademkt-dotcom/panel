@@ -689,8 +689,12 @@ if (window.google && google.script && google.script.run) {
 } else if (location.protocol.startsWith('http')) {
   // Página pública: pide los datos sin mandar las sesiones de Google, así no falla con varias cuentas abiertas
   const q = new URLSearchParams(location.search);
-  fetch(DATOS_URL + '?' + new URLSearchParams({ datos: 1, clienta: q.get('clienta') || '', clave: q.get('clave') || '' }), { credentials: 'omit' })
-    .then(r => r.json()).then(r => { if (!r.ok) throw new Error('Link inválido'); D = r.datos; render(); }).catch(noCarga);
+  const pedir = extra => fetch(DATOS_URL + '?' + new URLSearchParams({ datos: 1, clienta: q.get('clienta') || '', clave: q.get('clave') || '', ...extra }), { credentials: 'omit' }).then(r => r.json());
+  // Muestra enseguida la última copia guardada y la reemplaza sola si los datos frescos trajeron algún cambio
+  let visto = '', fresco = false;
+  const mostrar = d => { const t = JSON.stringify(d); if (t === visto) return; visto = t; const y = scrollY; D = d; render(); scrollTo(0, y); };
+  pedir({ rapido: 1 }).then(r => { if (!fresco && r.ok && r.datos) mostrar(r.datos); }).catch(err => console.error(err));
+  pedir({}).then(r => { fresco = true; if (!r.ok) throw new Error('Link inválido'); mostrar(r.datos); }).catch(err => { fresco = true; if (visto) console.error(err); else noCarga(err); });
 } else {
   D = demo(); render();
   document.body.insertAdjacentHTML('beforeend','<div class="demo">Modo demo · datos de ejemplo</div>');
