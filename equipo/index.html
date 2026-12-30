@@ -7,67 +7,73 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Panel del equipo · PsicoWork</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=DM+Sans:opsz,wght@9..40,400..800&display=swap" rel="stylesheet">
 <style>
   :root{color-scheme:light;--negro:#000;--marino:#2f4156;--azul:#0039ec;--celeste:#6f96d1;--crema:#f3eeea;--blanco:#fff;
-    --suave:#566374;--linea:#e2dbd4;--rojo:#a3232b;--ambar:#7d5600;--ro:#0039ec;--lu:#b8246b;--cande:#0a7560;--otra:#2f4156}
+    --celeste-c:#dbe6f5;--crema-o:#e8e0d9;--suave:#4f5d6d;--linea:#d9d0c8}
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth} @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{margin:0;background:var(--crema);color:var(--marino);font:500 14px/1.45 "DM Sans",system-ui,sans-serif}
-  a{color:var(--azul)} a:focus-visible,summary:focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
-  header{background:var(--negro);color:#fff}
-  .ancho{max-width:1320px;margin:0 auto;padding:0 20px}
-  header .ancho{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
-  header img{height:26px;display:block} header .hoy{font-size:13px;opacity:.85}
-  h1{font-size:clamp(26px,3.4vw,36px);line-height:1.1;letter-spacing:-.02em;font-weight:800;margin:26px 0 18px;color:var(--negro)}
-  h2{font-size:21px;letter-spacing:-.01em;font-weight:800;margin:34px 0 12px;color:var(--negro)}
-  .suave,.nada{color:var(--suave)} .chico{font-size:12.5px;color:var(--suave)} .tarde{color:var(--rojo)!important;font-weight:700}
-  .p-ro{--p:var(--ro)} .p-lu{--p:var(--lu)} .p-cande{--p:var(--cande)} .p-otra{--p:var(--otra)}
-  .cara{flex:none;display:inline-grid;place-items:center;height:22px;min-width:22px;padding:0 8px;border-radius:11px;background:var(--p);color:#fff;font-size:12px;font-weight:800}
+  button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left} a{color:var(--azul)}
+  :focus-visible{outline:3px solid var(--celeste);outline-offset:2px}
+  em{font-family:"Bodoni Moda",serif;font-style:italic;font-weight:600;font-optical-sizing:none;font-variation-settings:"opsz" 14}
+  .marco{display:grid;grid-template-columns:196px minmax(0,1fr) 312px;gap:28px;max-width:1440px;margin:20px auto;width:calc(100% - 32px);padding:20px;border:3px solid var(--marino);border-radius:28px}
+  .suave{color:var(--suave)} .chico{font-size:12.5px} .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
-  .personas{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;align-items:start}
-  .persona{background:var(--blanco);border-radius:18px;overflow:hidden}
-  .persona h3{margin:0;padding:12px 18px;background:var(--p);color:#fff;font-size:20px;font-weight:800;display:flex;justify-content:space-between;align-items:baseline}
-  .persona h3 span{font-size:13px;font-weight:600}
-  .persona ul{list-style:none;margin:0;padding:6px 18px 12px} .persona li{padding:9px 0;border-bottom:1px solid var(--linea)} .persona li:last-child{border:0}
-  .persona li b{color:var(--negro)} .persona .nada{margin:0;padding:14px 18px}
-  .cli{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--marino);text-decoration:none} .cli::before{content:'';width:10px;height:10px;border-radius:50%;background:var(--c)} .cli:hover{text-decoration:underline}
+  .lado{background:var(--marino);color:#fff;border-radius:18px;padding:24px 14px;position:sticky;top:20px;align-self:start;min-height:calc(100vh - 86px)}
+  .lado img{height:24px;display:block;margin:0 10px 26px} .lado h2{font-size:12.5px;font-weight:600;color:#c3d1e3;margin:22px 10px 8px}
+  .lado nav button,.lado nav a{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:10px;color:#fff;text-decoration:none;font-weight:600}
+  .lado nav button:hover,.lado nav a:hover{background:rgba(255,255,255,.1)} .lado [aria-pressed=true]{background:#fff!important;color:var(--marino)!important}
+  .ini{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font-size:12px;font-weight:800;background:var(--celeste-c);color:var(--marino)}
+  .q-ro{background:var(--azul);color:#fff} .q-lu{background:var(--celeste);color:#000} .q-cande{background:#000;color:#fff}
 
-  .semana{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
-  .dia{background:var(--blanco);border-radius:14px;padding:10px;min-width:0} .dia h3{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--negro)} .dia.hoy{outline:2px solid var(--azul)}
-  .sale{border-left:5px solid var(--c);background:var(--crema);border-radius:4px 8px 8px 4px;padding:6px 8px;margin-top:6px;font-size:12.5px;line-height:1.3;overflow-wrap:anywhere}
-  .sale b{display:block;color:var(--negro);font-size:12px} .est{display:block;font-weight:700;font-size:12px;margin-top:3px} .est.ok{color:var(--cande)} .est.mano{color:var(--azul)} .est.no{color:var(--ambar)}
+  h1{font-size:clamp(28px,3vw,38px);line-height:1.1;letter-spacing:-.02em;font-weight:700;color:var(--negro);margin:8px 0 6px}
+  h2{font-size:20px;letter-spacing:-.01em;font-weight:700;color:var(--negro);margin:0} h3{margin:0}
+  .intro{margin:0 0 20px;color:var(--suave);max-width:62ch}
+  .cartas{display:grid;grid-template-columns:1fr 1.45fr;gap:12px}
+  .carta{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px;min-height:112px} .carta h2{font-size:17px;color:inherit;position:relative}
+  .carta svg{position:absolute;right:-12px;top:-12px;width:112px;height:112px;opacity:.28;pointer-events:none}
+  .c2 svg{width:74px;height:74px}.c4 svg{width:64px;height:64px;right:-8px;top:-8px}.c3 svg{right:-26px}
+  .c1{background:var(--azul);color:#fff} .c2{background:var(--celeste);color:#000} .c3{background:var(--marino);color:#fff} .c4{background:var(--celeste-c);color:var(--marino)}
+  .nums{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;position:relative} .nums div{max-width:110px} .nums b{display:block;font-size:24px;line-height:1.1;font-weight:700} .nums span{font-size:12.5px;line-height:1.25;display:block}
+  .c4 .nums{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:8px 16px}
+  .subir{list-style:none;margin:12px 0 0;padding:0;position:relative;display:grid;gap:8px} .subir b{display:block;font-size:16px;line-height:1.25} .carta p{margin:12px 0 0;position:relative;max-width:26ch}
+  .barras{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:124px;margin-top:10px;position:relative}
+  .barras button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:8px} .barras i{width:18px;border-radius:9px;background:var(--marino);min-height:4px} .barras .hoy i{background:#000} .barras b{font-size:13px}
 
-  .tabla{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;align-items:start}
-  .cliente{background:var(--blanco);border-radius:18px;overflow:hidden;scroll-margin-top:14px}
-  .tapa{background:var(--c);color:var(--t);padding:14px 20px;display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
-  .tapa h3{margin:0;font-size:20px;font-weight:800;line-height:1.15} .tapa p{margin:2px 0 0;font-size:12.5px;font-weight:600} .tapa a{color:inherit;font-size:13px;font-weight:700} .links{display:flex;gap:12px}
-  .cuerpo{padding:16px 20px}
-  .vias{display:grid;grid-template-columns:repeat(5,1fr);margin:0 0 6px;padding:0;list-style:none;text-align:center}
-  .vias li{position:relative;font-size:12px;line-height:1.2;color:var(--suave);font-weight:600} .vias li+li::before{content:'';position:absolute;height:3px;background:var(--linea);top:17px;left:calc(-50% + 21px);right:calc(50% + 21px)}
-  .vias i{font-style:normal;display:grid;place-items:center;width:36px;height:36px;margin:0 auto 5px;border-radius:50%;border:2px solid var(--linea);font-size:15px;font-weight:800;color:var(--suave)}
-  .vias .si i{background:var(--c);border-color:var(--c);color:var(--t)} .vias .si{color:var(--negro);font-weight:700}
-  .avance{margin:14px 0 0} .barra{display:flex;gap:2px;height:12px} .barra i{border-radius:4px;min-width:6px} .hecha{background:var(--azul)} .haciendo{background:var(--celeste)} .espera{background:#e0a92e} .suelta{background:#b9b2ab}
-  .leyenda{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:6px;font-size:12.5px} .leyenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px}
-  .dos{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-top:18px} .dos h4{margin:0 0 8px;font-size:13px;font-weight:800;color:var(--negro)}
-  .cosas{list-style:none;margin:0;padding:0;display:grid;gap:9px} .cosas li{display:flex;gap:8px;align-items:flex-start} .cosas b{color:var(--negro);font-weight:700} .cosas .cuando{display:block;font-size:12.5px;color:var(--suave)}
-  .prox{margin:16px 0 0;padding-top:12px;border-top:1px solid var(--linea)} .prox b{color:var(--negro)}
-  details{border-top:1px solid var(--linea)} summary{cursor:pointer;padding:11px 20px;font-size:13px;font-weight:700;color:var(--azul)}
-  .piezas{overflow-x:auto;padding:0 20px 14px} table{border-collapse:collapse;width:100%;font-size:13px;min-width:540px}
-  th{text-align:left;color:var(--suave);font-weight:700} td,th{padding:6px 12px 6px 0;border-bottom:1px solid var(--linea);vertical-align:top}
-  .atencion{background:var(--blanco);border-radius:18px;padding:6px 20px;margin-bottom:50px} .atencion ul{list-style:none;margin:0;padding:0}
-  .atencion>ul>li{display:grid;grid-template-columns:190px 1fr;gap:14px;padding:12px 0;border-bottom:1px solid var(--linea)} .atencion>ul>li:last-child{border:0}
-  .atencion li li{padding:2px 0 2px 16px;position:relative} .atencion li li::before{content:'';position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:#e0a92e} .atencion li li.r::before{background:var(--rojo)}
-  .msj{padding:60px 0;text-align:center;color:var(--suave)}
-  @media (max-width:1100px){.tabla{grid-template-columns:1fr}.semana{grid-template-columns:repeat(4,1fr)}}
-  @media (max-width:820px){.personas{grid-template-columns:1fr}.semana{grid-template-columns:1fr}}
-  @media (max-width:600px){.ancho{padding-left:14px;padding-right:14px}.cuerpo{padding:14px 16px}.tapa{padding:13px 16px}.dos{grid-template-columns:1fr}.vias li{font-size:11px}.atencion{padding:4px 16px}.atencion>ul>li{grid-template-columns:1fr;gap:4px}}
+  .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0;margin-top:26px} .tit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px} .par .tit:nth-child(2){padding-left:18px}
+  .lista{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
+  .lista button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;width:calc(100% - 12px);background:var(--crema-o);border-radius:16px;padding:11px 13px} .lista button:hover{background:#ded5cd}
+  .lista .ini{width:36px;height:36px;font-size:13px;background:#fff} .lista b{display:block;color:var(--negro);font-size:15px;line-height:1.25} .lista .res{display:block;font-size:12.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lista button[aria-pressed=true]{background:var(--celeste-c);width:100%;border-radius:16px 0 0 16px} 
+  .pil{display:inline-block;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff;color:var(--marino);white-space:nowrap} .pil.ya{background:#000;color:#fff} .pil.az{background:var(--azul);color:#fff}
+  .detalle{background:var(--celeste-c);border-radius:0 18px 18px 18px;padding:18px 20px;min-height:100%;scroll-margin-top:12px} .detalle.solo{border-radius:18px}
+  .cabeza{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap} .cabeza h3{font-size:19px;color:var(--negro)} .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;font-size:13px;font-weight:700}
+  .detalle h4{margin:18px 0 7px;font-size:13px;font-weight:700;color:var(--negro)}
+  .hacer{list-style:none;margin:0;padding:0;display:grid;gap:7px} .hacer li{background:#fff;border-radius:12px;padding:9px 12px;color:var(--negro)} .hacer .chico{display:block;color:var(--suave)} .hacer .tarde{color:#000;font-weight:700}
+  .hacer .pausa{background:none;border:1.5px dashed var(--celeste);color:var(--marino)}
+  .vias{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0;padding:0;list-style:none} .vias li{border-radius:10px;padding:7px 3px;text-align:center;font-size:11.5px;line-height:1.15;font-weight:600;color:var(--suave);background:rgba(255,255,255,.45)} .vias b{display:block;font-size:17px;line-height:1.2} .vias .si{background:var(--marino);color:#fff}
+  .frase{margin:8px 0 0;font-size:13px} .simple{margin:0;padding:0;list-style:none;display:grid;gap:5px} .simple b{color:var(--negro)}
+  .est{font-weight:700} details{margin-top:14px} summary{cursor:pointer;font-weight:700;color:var(--azul);font-size:13px} .piezas{overflow-x:auto;margin-top:6px} table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:400px} td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #bccde4;vertical-align:top}
+
+  .mes{display:flex;align-items:center;justify-content:space-between;margin:6px 0 12px} .mes button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px} .mes button:hover{background:var(--crema-o)} .mes h2{font-size:14px;background:var(--celeste-c);border-radius:99px;padding:6px 16px}
+  .cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;row-gap:2px} .cal span{font-size:12px;font-weight:600;color:var(--suave);padding:4px 0}
+  .cal button{height:38px;width:38px;margin:auto;border-radius:50%;text-align:center;font-weight:600;color:var(--negro);position:relative;line-height:32px} .cal button:hover{background:var(--crema-o)} .cal .hoy{box-shadow:inset 0 0 0 2px var(--marino)} .cal [aria-pressed=true]{background:var(--marino)!important;color:#fff}
+  .cal i{position:absolute;bottom:5px;left:0;right:0;display:flex;gap:3px;justify-content:center} .cal i u{width:5px;height:5px;border-radius:50%;background:var(--celeste)} .cal i .m{background:var(--azul)} .cal i .e{background:#000} .cal [aria-pressed=true] i u{background:#fff}
+  .claves{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12px;margin:8px 0 22px;color:var(--suave)} .claves u{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+  .dia{display:grid;gap:8px;margin-top:12px} .ev{background:var(--crema-o);border-radius:14px;padding:10px 13px;display:block;width:100%} button.ev:hover{background:#ded5cd} .ev b{display:block;color:var(--negro);line-height:1.3} .ev small{display:block;font-size:12.5px;font-weight:600;color:var(--suave)} .ev.mano{background:var(--azul)!important;color:#fff} .ev.mano b,.ev.mano small{color:#fff} .ev.ent{background:#000!important} .ev.ent b,.ev.ent small{color:#fff}
+  .revisar{margin-top:26px;border-top:2px solid var(--crema-o);padding-top:20px} .revisar ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px} .revisar li{display:grid;grid-template-columns:170px 1fr;gap:12px} .revisar b{color:var(--negro)}
+  .msj{grid-column:1/-1;padding:60px 0;text-align:center;color:var(--suave)} .movil{display:none}
+  @media (max-width:1240px){.marco{grid-template-columns:180px minmax(0,1fr);gap:22px}.agenda{grid-column:2;display:grid;grid-template-columns:300px 1fr;gap:26px}}
+  @media (max-width:1240px) and (min-width:821px){.agenda{border-top:2px solid var(--crema-o);padding-top:18px}}
+  @media (max-width:820px){.marco{display:flex;flex-direction:column;margin:0;width:100%;border:0;border-radius:0;padding:12px;gap:18px}.lado{position:static;align-self:stretch;min-height:0;padding:16px 10px;border-radius:18px}.lado img{margin-bottom:14px}.lado .escritorio{display:none}.lado h2{display:none}.lado nav{display:flex;gap:6px}.lado nav button{justify-content:center}
+    .centro{display:contents}.saludo{order:1}.cartas{display:contents}.c1{order:2;min-height:0}.centro>.par{order:3}.agenda{order:4;display:block}.c2,.c3,.c4{order:5}.centro>.revisar{order:6;margin-top:0}.lado{order:0}
+    .par{grid-template-columns:1fr;margin-top:0}.par .tit:nth-child(2){order:3;padding:0;margin-top:22px}.par .detalle{order:4;border-radius:18px}.lista button,.lista button[aria-pressed=true]{width:100%;border-radius:16px}.revisar li{grid-template-columns:1fr;gap:0}.intro{margin-bottom:0}}
 </style>
 </head>
 <body>
-<header><div class="ancho"><img src="data:image/png;base64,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" alt="PsicoWork"><span class="hoy" id="hoy"></span></div></header>
-<main class="ancho" id="app"><p class="msj">Cargando las clientas…</p></main>
+<div class="marco" id="app"><p class="msj">Cargando el panel…</p></div>
 <script>
+const LOGO = 'data:image/png;base64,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';
 const DATOS_URL = 'https://script.google.com/macros/s/AKfycbzi9nAHjAK4QIrX8c3HhHljuCQ_AF6Bde_puENTL0vSVX_J5_RShhg-T63LRfqL-PeFqg/exec';
 const DIAS_AVISO_ESTRATEGIA = 12, DIAS_URGE_ESTRATEGIA = 5; // días hábiles de contenido que quedan
 const ETAPAS = ['Sin estado', 'Estrategia', 'Revisión de la clienta', 'Edición', 'Entrega', 'Publicación'];
@@ -78,6 +84,7 @@ const iso = d => d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+
 const masDias = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
 let HOY = iso(new Date());
 const corta = s => { const d = parse(s); return s === HOY ? 'hoy' : s === masDias(HOY,1) ? 'mañana' : DIAS[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1); };
+const dm = s => Number(s.slice(8))+'/'+Number(s.slice(5,7));
 const el = s => /^(hoy|mañana)$/.test(corta(s)) ? corta(s) : 'el '+corta(s);
 const plural = (n,u,v) => n+' '+(n===1?u:v);
 const min = L => L.filter(Boolean).sort()[0] || '';
@@ -85,10 +92,6 @@ const linea1 = p => p.titulo.split('\n')[0].trim() || 'Sin título';
 const tit = p => '“'+linea1(p).slice(0,70)+'”';
 const esStory = p => /stor|histor/i.test(p.tipo);
 const tipo = t => /reel/i.test(t) ? ['portada de reel','portadas de reels'] : /carrusel/i.test(t) ? ['carrusel','carruseles'] : /stor|histor/i.test(t) ? ['historia','historias'] : ['pieza','piezas'];
-const clase = n => 'p-'+({ro:'ro',lu:'lu',cande:'cande'}[String(n).toLowerCase()] || 'otra');
-// Blanco o negro, lo que mejor se lea sobre el color de la clienta
-const texto = hex => { const m = /^#(..)(..)(..)$/.exec(hex||''); if(!m) return '#fff'; const [r,g,b] = m.slice(1).map(x=>{ x = parseInt(x,16)/255; return x<=.04045 ? x/12.92 : ((x+.055)/1.055)**2.4; }), l = .2126*r+.7152*g+.0722*b; return 1.05/(l+.05) >= (l+.05)/.05 ? '#fff' : '#000'; };
-
 function habiles(desde, hasta, feriados){
   let n = 0;
   for(let s = desde; s < hasta && n < 60;){ s = masDias(s,1); const d = parse(s).getDay(); if(d && d !== 6 && !feriados.includes(s)) n++; }
@@ -113,22 +116,14 @@ function mirar(c){
   const quien = p => p.tarea ? p.tarea.quien : p.quien, plazo = p => (p.tarea && p.tarea.limite) || p.edicion || '';
   const primera = L => 'La primera sale '+el(L[0].fecha);
 
-  // --- Lo nuestro ---
+  // --- Lo que le toca a Lu y Cande (lo de Ro sale de su columna en C/ cliente) ---
   const ultima = V.length ? V[V.length-1].fecha : '', quedan = ultima ? habiles(HOY, ultima, c.feriados) : 0;
-  const e1 = V.filter(p=>p.etapa===1);
-  if(hechas.length) nos.push({quien:'Ro', n:hechas.length, que:'Subir '+plural(hechas.length,'pieza ya hecha','piezas ya hechas')+' y '+(hechas.length===1?'pasarla':'pasarlas')+' a etapa 4', cuando:primera(hechas), f:hechas[0].fecha});
-  if(ver.length) nos.push({quien:'Ro', n:ver.length, que:'Mirar '+plural(ver.length,'pieza','piezas'), cuando:primera(ver), f:ver[0].fecha});
-  if(sueltas.length) nos.push({quien:'Ro', n:sueltas.length, que:plural(sueltas.length,'pieza','piezas')+' en edición sin tarea en la planilla', cuando:primera(sueltas), f:sueltas[0].fecha});
-  if(e1.length) nos.push({quien:'Ro', n:e1.length, que:'Terminar la estrategia de '+plural(e1.length,'pieza','piezas'), cuando:primera(e1), f:e1[0].fecha});
-  if(quedan <= DIAS_AVISO_ESTRATEGIA) nos.push({quien:'Ro', n:1, que:'Preparar la próxima estrategia', cuando: ultima ? 'Hay contenido cargado hasta '+el(ultima) : 'No hay contenido cargado', f: ultima || HOY});
   const G = {};
   pend.forEach(p => { const [u,v] = tipo(p.tipo), k = quien(p)+'|'+u; (G[k] = G[k] || {quien:quien(p),u,v,L:[]}).L.push(p); });
   Object.values(G).forEach(g => { const f = min(g.L.map(plazo)); nos.push({quien:g.quien, n:g.L.length, que:'Hacer '+plural(g.L.length,g.u,g.v), cuando: f ? (f<HOY?'Era para ':'Para ')+el(f) : primera(g.L), tarde: f && f < HOY, f:f||g.L[0].fecha}); });
-  (c.otras||[]).forEach(t => nos.push({quien: t.estado==='mirar' ? 'Ro' : t.quien, n:1, que:(t.estado==='mirar'?'Mirar: ':'')+t.titulo, cuando: t.limite ? (t.limite<HOY?'Era para ':'Para ')+el(t.limite) : '', tarde: t.limite && t.limite<HOY, f:t.limite||'8'}));
-  const mano = ella ? [] : V.filter(p=>p.momento && p.etapa>=4 && !p.sugerida && p.fecha<=masDias(HOY,6));
-  mano.forEach(p => nos.push({mano:1, que:'Subir en el momento '+tit(p), cuando:corta(p.fecha)[0].toUpperCase()+corta(p.fecha).slice(1)+(p.horario?' · '+p.horario.toLowerCase():''), f:p.fecha}));
-  const E = {}; espera.forEach(p => { const q = p.tarea && p.tarea.estado==='hecha' ? '' : quien(p); (E[q] = E[q] || []).push(p); });
-  Object.entries(E).forEach(([q,L]) => nos.push({quien:q, espera:1, que:q ? plural(L.length,'pieza','piezas')+' en pausa: falta el material de la clienta' : plural(L.length,'pieza','piezas')+' con la portada lista: falta el video de la clienta', cuando:primera(L), f:'9'}));
+  (c.otras||[]).filter(t=>t.estado==='pendiente').forEach(t => nos.push({quien:t.quien, n:1, que:t.titulo, cuando: t.limite ? (t.limite<HOY?'Era para ':'Para ')+el(t.limite) : '', tarde: t.limite && t.limite<HOY, f:t.limite||'8'}));
+  const E = {}; espera.forEach(p => { if(!p.tarea || p.tarea.estado!=='hecha') (E[quien(p)] = E[quien(p)] || []).push(p); });
+  Object.entries(E).forEach(([q,L]) => nos.push({quien:q, espera:1, que:plural(L.length,'pieza','piezas')+' en pausa hasta que la clienta mande el material', cuando:primera(L), f:'9'}));
 
   // --- Lo que le toca a ella ---
   const pide = (L, que) => { if(!L.length) return; const f = min(L.map(p=>p.limite)); suyo.push({que, cuando: f ? (f < HOY ? 'Se venció '+el(f) : 'Hasta '+el(f)) : '', tarde: f && f < HOY, f:f||'8'}); };
@@ -150,7 +145,7 @@ function mirar(c){
   varias(pasadas,'a',p=>tit(p)+' tenía fecha '+el(p.fecha)+' y en el calendario sigue en etapa '+p.etapa+'.',L=>L.length+' piezas ya pasaron su fecha y en el calendario no están en etapa 5: '+L.map(p=>tit(p)+' ('+corta(p.fecha)+')').join(', ')+'.');
   const pronto = masDias(HOY,2);
   V.filter(p=>p.fecha<=pronto && p.etapa<4 && !p.sugerida).forEach(p=>{ const t = trabajo(p,c);
-    if(t==='hecha') av('a',tit(p)+' sale '+el(p.fecha)+': ya está hecha, falta subirla.');
+    if(t==='hecha') av('a',tit(p)+' sale '+el(p.fecha)+': ya está hecha, falta entregarla.');
     else av('r',tit(p)+' sale '+el(p.fecha)+' y en el calendario sigue en etapa '+p.etapa+(t==='espera'?', sin el material de la clienta':'')+'.'); });
   if(!ella) V.filter(p=>p.fecha<=masDias(HOY,1) && p.etapa===4 && !p.momento && !p.sugerida).forEach(p=>av('r',tit(p)+' sale '+el(p.fecha)+' y falta que la clienta la apruebe.'));
   const vencio = (L, que) => { L = L.filter(p=>p.limite && p.limite<HOY && p.fecha>pronto); if(L.length) av('a','Se le venció el plazo a la clienta para '+que(L.length)+' ('+corta(min(L.map(p=>p.limite)))+').'); };
@@ -163,7 +158,7 @@ function mirar(c){
 
   const orden = (a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:0;
   return {c, ella, V, nos:nos.sort(orden), suyo:suyo.sort(orden), avisos:avisos.sort((a,b)=>(a.nivel==='r'?0:1)-(b.nivel==='r'?0:1)), cuenta:[1,2,3,4,5].map(e=>en(e).length),
-    avance:[['hecha',hechas.length+ver.length,hechas.length+ver.length===1?'hecha, por subir':'hechas, por subir'],['haciendo',pend.length,'por hacer'],['espera',espera.length,espera.length===1?'espera material de ella':'esperan material de ella'],['suelta',sueltas.length,'sin tarea en la planilla']].filter(x=>x[1])};
+    hechas:hechas.length+ver.length, hacer:pend.length, espera:espera.length, sueltas:sueltas.length, vid:vid.length, fot:fot.length, ideas:e2.length, rev:rev.length};
 }
 
 // Cómo está una pieza, en pocas palabras
@@ -175,67 +170,131 @@ function estado(p, c){
   if(p.etapa>=4 && p.momento) return ['mano','Se sube en el momento'];
   if(p.etapa===5) return ['ok','Lista'];
   if(p.etapa===4) return ['no','Falta que la apruebe'];
-  if(t==='hecha') return ['mano','Hecha por '+q+', falta subirla'];
+  if(t==='hecha') return ['mano','Hecha por '+q+', falta entregarla'];
   if(t==='mirar') return ['mano','Para que la mire Ro'];
   if(t==='espera') return ['no', p.material==='video' ? 'Falta el video de ella' : 'Faltan fotos de ella'];
   if(t==='pendiente') return ['no', q ? 'La tiene '+q : 'En edición'];
-  if(t==='suelta') return ['no','Sin tarea en la planilla'];
+  if(t==='suelta') return ['no','En edición'];
   return ['no', p.etapa===2 ? 'Falta que apruebe la idea' : ETAPAS[p.etapa]];
 }
 
-let CL = [];
-const abiertas = new Set();
+let CL = [], RO = null, ROERR = false, QUIEN = 'Ro', SEL = '', DIA = HOY, MES = HOY.slice(0,7), abierto = false;
+try { const q = localStorage.getItem('quien'); if(/^(Ro|Lu|Cande)$/.test(q)) QUIEN = q; } catch {}
+const mayus = s => s[0].toUpperCase()+s.slice(1);
+const iniciales = n => n.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const plano = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+// En las de pack 3 o más, lo que se sube en el momento lo sube Ro
+const subeRo = (p,c) => c.pack >= 3 && p.momento && !p.sugerida;
+const porSticker = p => mayus(p.horario.toLowerCase());
+// Un renglón de la columna Rocio, separado en frases para leerlo más fácil
+const frases = t => t.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x=>x.trim()).filter(Boolean);
+
 function render(){
-  const M = CL.map(x => ({x, m: x.resumen ? mirar(x.resumen) : null})), L = M.filter(z=>z.m);
-  const color = c => /^#[0-9a-f]{6}$/i.test(c.color||'') ? c.color : '#2f4156', tono = c => 'style="--c:'+color(c)+';--t:'+texto(color(c))+'"';
-  const d = parse(HOY);
-  document.getElementById('hoy').textContent = DIAS[d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+(CL.some(x=>x.leyendo)?' · actualizando…':' · actualizado');
-  const cara = q => q ? '<span class="cara '+clase(q)+'">'+esc(q)+'</span>' : '';
-  const cosas = (T, nada) => T.length ? '<ul class="cosas">'+T.map(t=>'<li>'+cara(t.quien)+'<div>'+(t.espera?esc(t.que):'<b>'+esc(t.que)+'</b>')+(t.cuando?'<span class="cuando'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</div></li>').join('')+'</ul>' : '<span class="nada">'+nada+'</span>';
+  const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
+  const L = CL.filter(x=>x.resumen).map(x=>({x, c:x.resumen, m:mirar(x.resumen)})), cargando = CL.some(x=>!x.resumen && !x.error), de = s => L.find(z=>z.x.sigla===s);
   const link = (u,t) => /^https:\/\//.test(u||'') ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>' : '';
-  const cli = c => '<a class="cli" '+tono(c)+' href="#c-'+esc(c.sigla)+'">'+esc(c.nombre)+'</a>';
+  const ini = (n,k,s) => '<span class="ini '+(k||'')+'" aria-hidden="true">'+esc(s||iniciales(n))+'</span>';
 
-  const personas = ['Ro','Lu','Cande'].map(q => {
-    const T = L.flatMap(({m}) => m.nos.filter(t=>t.quien===q).map(t=>({...t,c:m.c}))).sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:1), n = T.reduce((s,t)=>s+(t.n||0),0);
-    return '<section class="persona '+clase(q)+'"><h3>'+q+'<span>'+(n?plural(n,'cosa por hacer','cosas por hacer'):'al día')+'</span></h3>'+(T.length?'<ul>'+T.map(t=>'<li>'+cli(t.c)+'<div>'+(t.espera?'<span class="suave">'+esc(t.que)+'</span>':'<b>'+esc(t.que)+'</b>')+'</div>'+(t.cuando?'<div class="chico'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</div>':'')+'</li>').join('')+'</ul>':'<p class="nada">'+(L.length<M.length?'Leyendo…':'No tiene nada pendiente.')+'</p>')+'</section>';
-  }).join('');
+  // --- Quién mira: sus filas ---
+  let filas;
+  if(QUIEN==='Ro') filas = (RO||[]).map((t,i)=>({k:t.sigla||'x'+i, s:t.sigla, nombre:t.nombre, res:frases(t.texto)[0], f:t.entrega, pil:t.entrega?'Entrega '+dm(t.entrega):'', ya:t.entrega&&t.entrega<=HOY, t}));
+  else filas = L.map(({x,c,m})=>({x,c,T:m.nos.filter(t=>t.quien===QUIEN)})).filter(z=>z.T.length).map(({x,c,T})=>{ const A = T.filter(t=>!t.espera), n = A.reduce((s,t)=>s+(t.n||0),0), f = min(A.map(t=>/^\d{4}/.test(t.f)?t.f:'')); return {k:x.sigla, s:x.sigla, nombre:c.nombre, res:A.length?A.map(t=>t.que).join(', '):T[0].que, f:f||'9', pil: !n ? 'En pausa' : f ? (f<HOY?'Era ':'Para ')+dm(f) : plural(n,'tarea','tareas'), ya:n&&f&&f<=HOY, n, T}; });
+  filas.sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:0);
+  if(!SEL || !(filas.some(z=>z.k===SEL) || CL.some(z=>z.sigla===SEL))) SEL = filas.length ? filas[0].k : CL.length ? CL[0].sigla : '';
+  const fila = filas.find(z=>z.k===SEL), sel = de(SEL);
 
-  const semana = [0,1,2,3,4,5,6].map(i => { const f = masDias(HOY,i), S = L.flatMap(({m})=>m.V.filter(p=>p.fecha===f).map(p=>({p,c:m.c})));
-    return '<div class="dia'+(i?'':' hoy')+'"><h3>'+(i<2?corta(f)[0].toUpperCase()+corta(f).slice(1)+' '+f.slice(8).replace(/^0/,'')+'/'+Number(f.slice(5,7)):corta(f))+'</h3>'+(S.length?S.map(({p,c})=>{ const [k,t] = estado(p,c); return '<div class="sale" '+tono(c)+'><b>'+esc(c.nombre)+'</b>'+esc(linea1(p))+'<span class="est '+k+'">'+esc(t)+'</span></div>'; }).join(''):'<span class="chico">No sale nada</span>')+'</div>'; }).join('');
+  // --- Lo que sale cada día ---
+  const dias = {}; const en = f => dias[f] = dias[f] || {mano:[],otras:[],entregas:[]};
+  L.forEach(({c})=>c.piezas.forEach(p=>(subeRo(p,c)?en(p.fecha).mano:en(p.fecha).otras).push({p,c})));
+  (RO||[]).forEach(t=>{ if(t.entrega) en(t.entrega).entregas.push(t); });
+  const hoyD = en(HOY), nada = {mano:[],otras:[],entregas:[]};
 
-  const tarjetas = M.map(({x,m}) => {
-    if(!m) return '<article class="cliente" id="c-'+esc(x.sigla)+'"><div class="cuerpo"><b>'+esc(x.nombre)+'</b><div class="nada">'+(x.error?'No se pudo leer.':'Leyendo su calendario…')+'</div></div></article>';
-    const c = m.c, p = m.V[0], total = m.avance.reduce((s,a)=>s+a[1],0), lista = c.piezas.slice().sort((a,b)=>a.fecha<b.fecha?-1:1);
-    return '<article class="cliente" id="c-'+esc(x.sigla)+'" '+tono(c)+'><div class="tapa"><div><h3>'+esc(c.nombre)+'</h3><p>Pack '+c.pack+' · '+(m.ella?'publica la clienta':'publicamos nosotras')+'</p></div><div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div></div><div class="cuerpo">'+
-    '<ol class="vias">'+m.cuenta.map((n,i)=>'<li class="'+(n?'si':'')+'"><i>'+n+'</i>'+['Estrategia','La revisa ella','Edición','Entrega','Publicación'][i]+'</li>').join('')+'</ol>'+
-    (total?'<div class="avance"><div class="barra">'+m.avance.map(a=>'<i class="'+a[0]+'" style="flex:'+a[1]+'"></i>').join('')+'</div><div class="leyenda">'+m.avance.map(a=>'<span><i class="'+a[0]+'"></i>'+a[1]+' '+a[2]+'</span>').join('')+'</div></div>':'')+
-    '<div class="dos"><div><h4>Nos toca a nosotras</h4>'+cosas(m.nos,'Nada por ahora.')+'</div><div><h4>Le toca a la clienta</h4>'+cosas(m.suyo,'Nada por ahora.')+'</div></div>'+
-    '<p class="prox">'+(p?'Próxima: <b>'+esc(corta(p.fecha))+'</b>, '+esc(linea1(p))+' <span class="suave">('+esc(estado(p,c)[1].toLowerCase().replace(/\b(lu|cande|ro)\b/g,s=>s[0].toUpperCase()+s.slice(1)))+')</span>':'<span class="nada">No hay nada cargado de hoy en adelante.</span>')+'</p></div>'+
-    (lista.length?'<details data-s="'+esc(x.sigla)+'"'+(abiertas.has(x.sigla)?' open':'')+'><summary>Ver las piezas una por una</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Tipo</th><th>Etapa</th><th>Cómo está</th></tr></thead><tbody>'+lista.map(p=>{ const [k,t] = estado(p,c); return '<tr><td>'+esc(corta(p.fecha))+'</td><td>'+esc(linea1(p))+'</td><td>'+esc(p.tipo)+'</td><td>'+(p.etapa||'–')+'</td><td><span class="est '+k+'">'+esc(t)+'</span></td></tr>'; }).join('')+'</tbody></table></div></details>':'')+'</article>';
-  }).join('');
+  const lado = '<aside class="lado"><img src="'+LOGO+'" alt="PsicoWork"><h2>Ver lo de</h2><nav aria-label="Equipo">'+['Ro','Lu','Cande'].map(q=>'<button data-k="q-'+q+'" data-q="'+q+'" aria-pressed="'+(q===QUIEN)+'"><span class="ini q-'+q.toLowerCase()+'" aria-hidden="true">'+q[0]+'</span>'+q+'</button>').join('')+'</nav>'+
+    '<div class="escritorio"><h2>Clientas</h2><nav aria-label="Clientas">'+CL.map(x=>'<button data-k="c-'+esc(x.sigla)+'" data-sel="'+esc(x.sigla)+'" aria-pressed="'+(x.sigla===SEL)+'">'+esc(x.resumen?x.resumen.nombre:x.nombre)+'</button>').join('')+'</nav><nav style="margin-top:22px"><a href="#revisar">Para revisar</a></nav></div></aside>';
 
-  const A = M.map(({x,m}) => ({c:m?m.c:{sigla:x.sigla,nombre:x.nombre}, L:(x.error?[{nivel:'r',texto:'No pude leer su calendario ahora. '+(m?'Lo que se ve es la última copia.':'Probá de nuevo en un rato.')}]:[]).concat(m&&m.c.hayTareas===false?[{nivel:'a',texto:'No pude leer la planilla de Lu y Cande: lo que tiene cada una puede no estar al día.'}]:[], m?m.avisos:[])})).filter(g=>g.L.length);
+  // --- Saludo y tarjetas ---
+  const h = new Date().getHours(), d = parse(HOY), A = L.flatMap(({c,m})=>m.avisos.map(a=>({c,a})));
+  CL.filter(x=>x.error).forEach(x=>A.unshift({c:{nombre:x.nombre},a:{texto:'No pude leer su calendario ahora.'+(x.resumen?' Lo que se ve es la última copia.':'')}}));
+  L.filter(z=>z.c.hayTareas===false).slice(0,1).forEach(()=>A.unshift({c:{nombre:'Planilla de Lu y Cande'},a:{texto:'No la pude leer, sus tareas pueden no estar al día.'}}));
+  if(ROERR) A.unshift({c:{nombre:'C/ cliente'},a:{texto:'No pude leer tu columna del Excel ahora.'}});
+  const saludo = '<div class="saludo"><h1>'+(h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+', <em>'+QUIEN+'</em></h1><p class="intro">Hoy es '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+'. '+
+    (QUIEN==='Ro' ? (hoyD.mano.length?'Tenés '+plural(hoyD.mano.length,'historia para subir','historias para subir')+' en el momento':'No tenés nada para subir en el momento')+' y '+plural(filas.length,'clienta o proyecto','clientas o proyectos')+' con cosas anotadas.' : filas.some(z=>z.n) ? 'Tenés '+plural(filas.reduce((s,z)=>s+(z.n||0),0),'cosa','cosas')+' por hacer.' : 'No tenés nada pendiente en tu hoja.')+(CL.some(x=>x.leyendo)?' <span role="status">Actualizando…</span>':'')+'</p></div>';
+  const forma = {estrella:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>', circulo:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>', arco:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V50a50 50 0 0 1 100 0v50H72V50a22 22 0 0 0-44 0v50Z"/></svg>', cruz:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M33 0h34v33h33v34H67v33H33V67H0V33h33Z"/></svg>'};
+  const num = P => '<div class="nums">'+P.map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>', suma = k => L.reduce((s,z)=>s+z.m[k],0);
+  const prox = Object.keys(dias).filter(f=>f>HOY && dias[f].mano.length).sort()[0];
+  let uno;
+  if(QUIEN==='Ro') uno = '<h2>Para subir hoy</h2>'+(hoyD.mano.length?'<ul class="subir">'+hoyD.mano.map(({p,c})=>'<li><b>'+esc(linea1(p))+'</b>'+esc(c.nombre)+'<br><span class="chico">'+esc(porSticker(p))+'</span></li>').join('')+'</ul>':'<p>'+(cargando?'Leyendo…':'Nada en el momento.'+(prox?' Lo próximo es '+el(prox)+', de '+esc(dias[prox].mano[0].c.nombre)+'.':''))+'</p>');
+  else { const n = filas.reduce((s,z)=>s+(z.n||0),0), f = min(filas.flatMap(z=>z.T.filter(t=>!t.espera&&t.f.length>2&&t.f>=HOY).map(t=>t.f))); uno = '<h2>Para hacer</h2>'+(n?num([[n,n===1?'tarea':'tareas']].concat(f?[[dm(f),'próxima fecha']]:[])):'<p>'+(cargando?'Leyendo…':'Todo hecho por ahora.')+'</p>'); }
+  const sem = [0,1,2,3,4,5,6].map(i=>{ const f = masDias(HOY,i), z = dias[f]||nada; return [f, z.mano.length+z.otras.length]; }), mx = Math.max(1,...sem.map(x=>x[1]));
+  const cartas = '<div class="cartas"><section class="carta c1">'+forma.estrella+uno+'</section>'+
+    '<section class="carta c2">'+forma.circulo+'<h2>Qué sale en 7 días</h2><div class="barras">'+sem.map(([f,n],i)=>'<button data-k="b-'+f+'" data-dia="'+f+'" class="'+(i?'':'hoy')+'" aria-label="'+esc(mayus(corta(f)))+', '+plural(n,'pieza','piezas')+'"><b>'+n+'</b><i style="height:'+Math.round(n/mx*62)+'px"></i>'+(i?DIAS[parse(f).getDay()]+' '+parse(f).getDate():'Hoy')+'</button>').join('')+'</div></section>'+
+    '<section class="carta c3">'+forma.arco+'<h2>En edición</h2>'+num([[suma('hechas'),'hechas, falta entregar'],[suma('hacer'),'por hacer']])+'</section>'+
+    '<section class="carta c4">'+forma.cruz+'<h2>Esperamos de las clientas</h2>'+num([[suma('vid'),suma('vid')===1?'video':'videos'],[suma('fot'),'piezas que esperan fotos'],[suma('ideas'),suma('ideas')===1?'idea por aprobar':'ideas por aprobar'],[suma('rev'),'entregas por revisar']].filter(x=>x[0]))+(suma('vid')+suma('fot')+suma('ideas')+suma('rev')?'':'<p>'+(cargando?'Leyendo…':'Nada por ahora.')+'</p>')+'</section></div>';
+
+  // --- Lista y detalle ---
+  const lista = '<ul class="lista">'+(filas.map(z=>'<li><button data-k="f-'+esc(z.k)+'" data-sel="'+esc(z.k)+'" aria-pressed="'+(z.k===SEL)+'">'+ini(z.nombre,'',z.s)+'<span style="min-width:0"><b>'+esc(z.nombre)+'</b><span class="res">'+esc(z.res)+'</span></span>'+(z.pil?'<span class="pil'+(z.ya?' ya':'')+'">'+esc(z.pil)+'</span>':'<span></span>')+'</button></li>').join('') || '<li class="suave">'+(cargando||RO===null?'Leyendo…':'No hay nada anotado.')+'</li>')+'</ul>';
+  let det = '';
+  if(sel || fila){
+    const c = sel&&sel.c, m = sel&&sel.m, nombre = c?c.nombre:fila.nombre;
+    const mio = !fila ? '<li>Nada anotado para '+QUIEN+'.</li>' : QUIEN==='Ro' ? frases(fila.t.texto).map(x=>'<li>'+esc(x)+'</li>').join('') : fila.T.map(t=>'<li class="'+(t.espera?'pausa':'')+'">'+esc(t.que)+(t.cuando?'<span class="chico'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</li>').join('');
+    const subo = QUIEN==='Ro'&&c ? c.piezas.filter(p=>subeRo(p,c)&&p.fecha>=HOY).slice(0,4) : [];
+    det = '<div class="cabeza"><div><h3>'+esc(nombre)+'</h3>'+(c?'<div class="chico">Pack '+c.pack+', '+(m.ella?'publica la clienta':'publicamos nosotras')+'</div><div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div>':'')+'</div>'+(fila&&fila.pil?'<span class="pil'+(fila.ya?' ya':'')+'">'+esc(fila.pil)+'</span>':'')+'</div>'+
+      '<h4>Lo que te toca</h4><ul class="hacer">'+mio+'</ul>'+
+      (subo.length?'<h4>Subís en el momento</h4><ul class="simple">'+subo.map(p=>'<li><b>'+esc(mayus(corta(p.fecha)))+'</b> '+esc(linea1(p))+' <span class="suave">('+esc(p.horario.toLowerCase())+')</span></li>').join('')+'</ul>':'')+
+      (c?'<h4>En qué etapa están sus piezas</h4><ol class="vias">'+m.cuenta.map((n,i)=>'<li class="'+(n?'si':'')+'"><b>'+n+'</b>'+['Estrategia','La revisa ella','Edición','Entrega','Lista'][i]+'</li>').join('')+'</ol>'+
+        (m.cuenta[2]?'<p class="frase">En edición: '+[m.hechas&&plural(m.hechas,'hecha','hechas'),m.hacer&&m.hacer+' por hacer',m.espera&&plural(m.espera,'espera material','esperan material')].filter(Boolean).join(', ')+'.</p>':'')+
+        '<h4>Le toca a la clienta</h4><ul class="simple">'+(m.suyo.map(t=>'<li><b>'+esc(t.que)+'</b> <span class="suave">'+esc(t.cuando)+'</span></li>').join('')||'<li class="suave">Nada por ahora.</li>')+'</ul>'+
+        (m.V.length?'<details'+(abierto?' open':'')+'><summary>Ver sus '+plural(m.V.length,'pieza','piezas')+' una por una</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Cómo está</th></tr></thead><tbody>'+m.V.map(p=>'<tr><td>'+esc(corta(p.fecha))+'</td><td>'+esc(linea1(p))+'<br><span class="suave">'+esc(p.tipo)+'</span></td><td class="est">'+esc(estado(p,c)[1])+'</td></tr>').join('')+'</tbody></table></div></details>':''):'');
+  }
+  const par = '<div class="par"><div class="tit"><h2>'+(QUIEN==='Ro'?'Lo que tenés que hacer':'Tus tareas')+'</h2></div><div class="tit"><h2>Detalle</h2></div>'+lista+'<section class="detalle'+(fila?'':' solo')+'" id="detalle" tabindex="-1">'+det+'</section></div>';
+
+  // --- Calendario y el día elegido ---
+  const [a,ms] = MES.split('-').map(Number), prim = (new Date(a,ms-1,1).getDay()+6)%7, cant = new Date(a,ms,0).getDate();
+  const cal = '<div class="mes"><button data-k="m-" data-mes="-1" aria-label="Mes anterior">←</button><h2 aria-live="polite">'+mayus(MESES[ms-1])+' '+a+'</h2><button data-k="m+" data-mes="1" aria-label="Mes siguiente">→</button></div><div class="cal">'+['LU','MA','MI','JU','VI','SÁ','DO'].map(x=>'<span>'+x+'</span>').join('')+'<span></span>'.repeat(prim)+
+    Array.from({length:cant},(_,i)=>{ const f = MES+'-'+String(i+1).padStart(2,'0'), z = dias[f]||nada, t = [z.mano.length&&plural(z.mano.length,'para subir en el momento','para subir en el momento'),z.entregas.length&&plural(z.entregas.length,'entrega','entregas'),z.otras.length&&plural(z.otras.length,'publicación','publicaciones')].filter(Boolean).join(', '); return '<button data-k="d-'+f+'" data-dia="'+f+'" class="'+(f===HOY?'hoy':'')+'" aria-pressed="'+(f===DIA)+'" aria-label="'+(i+1)+(t?', '+t:'')+'">'+(i+1)+'<i>'+(z.mano.length?'<u class="m"></u>':'')+(z.entregas.length?'<u class="e"></u>':'')+(z.otras.length?'<u></u>':'')+'</i></button>'; }).join('')+
+    '</div><div class="claves"><span><u style="background:var(--azul)"></u>En el momento</span><span><u style="background:#000"></u>Entrega</span><span><u style="background:var(--celeste)"></u>Publicación</span></div>';
+  const z = dias[DIA]||nada, dd = parse(DIA);
+  const ev = (cl,s,arr,b,ab) => '<button class="ev '+cl+'" data-k="e-'+esc(s+arr+b)+'" data-sel="'+esc(s)+'"><small>'+esc(arr)+'</small><b>'+esc(b)+'</b><small>'+esc(ab)+'</small></button>';
+  const dia = '<div><h2>'+(DIA===HOY?'Hoy':mayus(['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][dd.getDay()]))+', '+dd.getDate()+' de '+MESES[dd.getMonth()]+'</h2><div class="dia">'+
+    z.mano.map(({p,c})=>ev('mano',c.sigla,DIA<HOY?'Se subía en el momento':QUIEN==='Ro'?'Lo subís vos':'Lo sube Ro',linea1(p),c.nombre+' · '+p.horario.toLowerCase())).join('')+
+    z.entregas.map(t=>ev('ent',t.sigla||'x'+RO.indexOf(t),'Entrega',t.nombre,frases(t.texto)[0])).join('')+
+    z.otras.map(({p,c})=>ev('',c.sigla,c.nombre+' · '+p.tipo.toLowerCase(),linea1(p),estado(p,c)[1])).join('')+
+    (z.mano.length+z.entregas.length+z.otras.length?'':'<p class="suave" style="margin:0">'+(cargando?'Leyendo…':'No sale nada este día.')+'</p>')+'</div></div>';
+
+  const revisar = '<section class="revisar" id="revisar"><h2>Para revisar</h2><ul>'+(A.map(({c,a})=>'<li><b>'+esc(c.nombre)+'</b><span>'+esc(a.texto)+'</span></li>').join('')||'<li class="suave" style="display:block">'+(cargando?'Leyendo…':'Todo en orden por ahora.')+'</li>')+'</ul></section>';
   const y = scrollY;
-  document.getElementById('app').innerHTML = '<h1>Cómo viene cada clienta</h1><div class="personas">'+personas+'</div><h2>Qué sale estos 7 días</h2><div class="semana">'+semana+'</div><h2>Clienta por clienta</h2><div class="tabla">'+tarjetas+'</div><h2>Para revisar</h2><section class="atencion">'+
-    (A.length?'<ul>'+A.map(g=>'<li>'+cli(g.c)+'<ul>'+g.L.map(a=>'<li class="'+a.nivel+'">'+esc(a.texto)+'</li>').join('')+'</ul></li>').join('')+'</ul>':'<p>'+(L.length<M.length?'Leyendo los calendarios…':'Todo en orden por ahora.')+'</p>')+'</section>';
-  document.querySelectorAll('details').forEach(x=>x.addEventListener('toggle',()=>x.open?abiertas.add(x.dataset.s):abiertas.delete(x.dataset.s)));
+  document.getElementById('app').innerHTML = lado+'<main class="centro">'+saludo+cartas+par+revisar+'</main><aside class="agenda" aria-label="Calendario"><div>'+cal+'</div>'+dia+'</aside>';
+  const dt = document.querySelector('details'); if(dt) dt.addEventListener('toggle',()=>{ abierto = dt.open; });
   scrollTo({top:y,behavior:'instant'});
+  if(foco){ const b = document.querySelector('[data-k="'+CSS.escape(foco)+'"]'); if(b) b.focus({preventScroll:true}); }
 }
+
+document.getElementById('app').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const s = b.dataset;
+  if(s.q){ QUIEN = s.q; SEL = ''; try { localStorage.setItem('quien', QUIEN); } catch {} }
+  else if(s.dia){ DIA = s.dia; MES = DIA.slice(0,7); }
+  else if(s.mes){ const [a,m] = MES.split('-').map(Number); MES = iso(new Date(a, m-1+Number(s.mes), 1)).slice(0,7); }
+  else if('sel' in s){ SEL = s.sel; if(QUIEN!=='Ro' && s.sel[0]==='x' && !CL.some(x=>x.sigla===s.sel)) QUIEN = 'Ro'; }
+  render();
+  if('sel' in s && innerWidth <= 820) document.getElementById('detalle').scrollIntoView();
+});
 
 // Muestra la última copia guardada y después relee cada calendario
 const clave = new URLSearchParams(location.search).get('clave') || '';
 const pedir = extra => fetch(DATOS_URL+'?'+new URLSearchParams({datos:1,equipo:1,clave,...extra}),{credentials:'omit'}).then(r=>r.json());
 async function actualizar(){
-  HOY = iso(new Date());
+  const antes = HOY; HOY = iso(new Date()); if(DIA === antes){ DIA = HOY; MES = HOY.slice(0,7); }
   try{
     const r = await pedir({});
     if(!r.ok) throw new Error('clave');
-    CL = r.clientas.map(x=>({...x, leyendo:true})); render();
+    CL = r.clientas.map(x=>({...x, leyendo:true})); if(r.ro) RO = r.ro; render();
   }catch(err){ console.error(err); if(!CL.length) document.getElementById('app').innerHTML = '<p class="msj">No pudimos abrir el panel. Revisá que el link esté completo o probá de nuevo en un rato.</p>'; return; }
-  await Promise.all(CL.map(async x => {
-    for(let i=0;i<2;i++){ try{ const r = await pedir({clienta:x.sigla}); if(!r.ok) throw new Error(x.sigla); x.resumen = r.resumen; x.error = false; break; }catch(err){ console.error(err); x.error = true; } }
-    x.leyendo = false; render();
-  }));
+  const dosVeces = async f => { for(let i=0;i<2;i++){ try{ return await f(); }catch(err){ console.error(err); } } return null; };
+  await Promise.all([dosVeces(async()=>{ const r = await pedir({tareas:1}); if(!Array.isArray(r.ro)) throw new Error('tareas'); return r.ro; }).then(t=>{ if(t) RO = t; else if(!RO) RO = []; ROERR = !t; render(); })].concat(CL.map(async x => {
+    const r = await dosVeces(async()=>{ const r = await pedir({clienta:x.sigla}); if(!r.ok) throw new Error(x.sigla); return r.resumen; });
+    if(r) x.resumen = r; x.error = !r; x.leyendo = false; render();
+  })));
 }
 actualizar();
 setInterval(()=>{ if(!document.hidden) actualizar(); }, 15*60e3);
