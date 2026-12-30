@@ -256,6 +256,8 @@
     .bento{grid-template-columns:1fr 1fr} .bento .b{grid-column:1 / -1;grid-row:auto;order:-1} .bento .a,.bento .c{grid-column:auto} .bento .a,.bento .c{grid-row:auto}
     .duo{grid-template-columns:1fr} .tile .big{font-size:40px}
   }
+  .list .piezas{margin:6px 0 0;padding-left:16px;list-style:disc;font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .list .piezas li{display:list-item;padding:0;margin:3px 0 0;background:none;border:0;border-radius:0}
 </style>
 </head>
 <body>
@@ -406,7 +408,7 @@ function render(){
         <div class="card" id="toca">
           <div class="card-h"><h2>Qué te toca a vos</h2>${tusTareas.length?`<span class="badge">${tusTareas.length}</span>`:''}</div>
           <div class="sub">${D.quienPublica==='vos'?'Lo que necesitamos de vos y las piezas para subir en los próximos 14 días.':'Lo que necesitamos de tu parte para seguir avanzando.'}</div>
-          <ul class="list" style="margin-top:8px">${tusTareas.map(t=>`<li>${whenHTML(t.fecha)}<div><div class="t1">${esc(t.que)}<span class="pill">${esc(t.tag)}</span></div><div class="t2">${esc(t.detalle)}</div></div></li>`).join('') || '<li class="empty">No tenés nada pendiente.</li>'}</ul>
+          <ul class="list" style="margin-top:8px">${tusTareas.map(t=>`<li>${whenHTML(t.fecha)}<div><div class="t1">${esc(t.que)}<span class="pill">${esc(t.tag)}</span></div><div class="t2">${esc(t.detalle)}</div>${t.items?`<ul class="piezas">${t.items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></li>`).join('') || '<li class="empty">No tenés nada pendiente.</li>'}</ul>
         </div>
         <div class="card">
           <div class="card-h"><h2>Próxima publicación</h2>${pf?`<span class="badge">${DIAS[pf.getDay()]} ${pf.getDate()}/${pf.getMonth()+1}</span>`:''}</div>
@@ -482,40 +484,45 @@ function objHTML(o){
   </div>`;
 }
 
-const DIAS_VIDEO = 7; // el video se pide hasta 7 días antes de la publicación
 const masDias = (d,n) => new Date(d.getFullYear(), d.getMonth(), d.getDate()+n);
 const corta = d => `${DIAS[d.getDay()]} ${d.getDate()}/${d.getMonth()+1}`;
-const videosQueFaltan = P => P.filter(p => p.faltaVideo && parse(p.fecha) >= HOY).sort((a,b)=>a.fecha<b.fecha?-1:1);
 const plural = (n,uno,varios) => `${n} ${n===1?uno:varios}`;
+const queFalta = p => p.material ?? (p.faltaVideo ? 'video' : '');
+const porVenir = P => P.filter(p => parse(p.fecha) >= HOY).sort((a,b)=>a.fecha<b.fecha?-1:a.fecha>b.fecha?1:0);
+
+// "4 al 22 de enero", "31 de diciembre al 16 de enero" o "14 de enero"
+function rango(L){
+  const F = L.map(p=>p.fecha).sort(), a = parse(F[0]), b = parse(F[F.length-1]);
+  if(+a===+b) return `${a.getDate()} de ${MESES[a.getMonth()]}`;
+  return `${a.getDate()}${a.getMonth()===b.getMonth()?'':' de '+MESES[a.getMonth()]} al ${b.getDate()} de ${MESES[b.getMonth()]}`;
+}
+// Junta las piezas que tienen el mismo plazo: son las que pasaron de etapa juntas
+function porPlazo(L){
+  const M = {};
+  L.forEach(p => (M[p.limite||''] = M[p.limite||''] || []).push(p));
+  return Object.keys(M).sort().map(k => ({lim:parse(k), piezas:M[k]}));
+}
 
 function tareasClienta(P){
-  const t = [], vos = D.quienPublica==='vos';
-  // Las quincenas que ya terminaron no piden nada. Cada pieza se cuenta en su etapa, aunque la quincena esté mezclada
-  quincenas(P).filter(q => q.fin >= HOY).forEach(q => {
-    const ideas = q.piezas.filter(p=>p.etapa===2).length, listas = q.piezas.filter(p=>p.etapa===4).length;
-    if(ideas){
-      const lim = parse((D.revisiones||{})[q.k]);
-      const detalle = !lim ? 'Contanos dentro de las 48 hs si las aprobás o qué cambiarías.'
-        : lim >= HOY ? `Tenés tiempo hasta el ${corta(lim)} para aprobarlas o decirnos qué cambiarías.`
-        : `El plazo era el ${corta(lim)}. Respondenos cuanto antes, así no se corren las fechas.`;
-      t.push({fecha: lim && lim >= HOY ? iso(lim) : 'ahora', que:`Aprobar las ideas del ${q.nombre}`, tag:plural(ideas,'idea','ideas'), detalle});
-    }
-    if(!vos && listas && q.ini > HOY && q.etapa===4) t.push({fecha:'ahora', que:`Revisar las piezas finales del ${q.nombre}`, tag:plural(listas,'pieza','piezas'), detalle:'Tenés hasta 2 correcciones por pieza.'});
+  const t = [], vos = D.quienPublica==='vos', V = porVenir(P);
+  const plazo = (lim, aTiempo, tarde, sinFecha) => !lim ? sinFecha : lim >= HOY ? `Tenés tiempo hasta el ${corta(lim)}${aTiempo}` : `El plazo era el ${corta(lim)}. ${tarde}`;
+  const cuando = lim => lim && lim >= HOY ? iso(lim) : 'ahora';
+  const lista = L => L.map(p => `${p.titulo||'Sin título'} (sale el ${corta(parse(p.fecha))})${p.pide?': '+p.pide:''}`);
+
+  porPlazo(V.filter(p=>p.etapa===2)).forEach(({lim,piezas}) => t.push({fecha:cuando(lim), que:`Aprobar las ideas del ${rango(piezas)}`, tag:plural(piezas.length,'idea','ideas'),
+    detalle:plazo(lim, ' para aprobarlas o decirnos qué cambiarías.', 'Respondenos cuanto antes, así no se corren las fechas.', 'Contanos dentro de las 48 hs si las aprobás o qué cambiarías.')}));
+
+  [['video','Mandarnos los videos de tus reels','Mandarnos el video de tu reel','video','videos'],['fotos','Mandarnos fotos','Mandarnos fotos','pieza','piezas']].forEach(([m,varios,uno,s,pl]) =>
+    porPlazo(V.filter(p=>queFalta(p)===m)).forEach(({lim,piezas}) => t.push({fecha:cuando(lim), que:piezas.length===1?uno:varios, tag:plural(piezas.length,s,pl),
+      detalle:plazo(lim, '. Si llega después, puede cambiar la fecha de publicación.', 'Mandalo cuanto antes, así llegamos a editarlo.', 'Lo necesitamos para poder editar.'), items:lista(piezas)})));
+
+  porPlazo(V.filter(p=>p.etapa===4)).forEach(({lim,piezas}) => {
+    if(vos && lim && lim < HOY) return; // Pack 2: pasado el plazo queda solo subirlas
+    t.push({fecha:cuando(lim), que:`${vos?'Revisar la edición':'Revisar las piezas finales'} del ${rango(piezas)}`, tag:plural(piezas.length,'pieza','piezas'),
+      detalle:plazo(lim, vos?' para avisarnos si querés algún cambio. Ya están en tu carpeta.':' para revisarlas. Son hasta 2 correcciones por pieza.', 'Respondenos cuanto antes, así llegamos a publicarlas.', vos?'Ya están en tu carpeta. Avisanos si querés algún cambio antes de subirlas.':'Tenés hasta 2 correcciones por pieza.')});
   });
-  // Reels en edición: sin el video de la clienta no se pueden editar
-  videosQueFaltan(P).forEach(p => {
-    const sale = parse(p.fecha), lim = masDias(sale, -DIAS_VIDEO), aTiempo = lim >= HOY;
-    t.push({fecha: aTiempo ? iso(lim) : 'ahora', que:`Mandarnos el video: ${p.titulo||'reel sin título'}`, tag:'Reel',
-      detalle: aTiempo ? `Lo necesitamos hasta el ${corta(lim)} para editarlo. Se publica el ${corta(sale)}.` : `Mandalo cuanto antes, así llegamos a editarlo. Se publica el ${corta(sale)}.`});
-  });
-  if(vos){
-    // Pack 2: revisa la edición de la quincena en la que trabajamos y sube lo entregado en su fecha (próximos 14 días)
-    const {q, etapa} = quincenaDeTrabajo(P);
-    if(etapa===4) t.push({fecha:'ahora', que:`Revisar la edición del ${q.nombre}`, tag:plural(q.piezas.length,'pieza','piezas'), detalle:'Las piezas ya están en tu carpeta. Avisanos si querés algún cambio antes de subirlas.'});
-    const hasta = masDias(HOY, 14);
-    P.filter(p => p.etapa===4 && parse(p.fecha) >= HOY && parse(p.fecha) <= hasta)
-     .forEach(p => t.push({fecha:p.fecha, que:`Subir: ${p.titulo}`, tag:tipoDe(p.tipo)[0], detalle:'La pieza ya está lista en tu carpeta, con su copy.'}));
-  }
+  if(vos){ const hasta = masDias(HOY, 14);
+    V.filter(p => p.etapa===4 && parse(p.fecha) <= hasta).forEach(p => t.push({fecha:p.fecha, que:`Subir: ${p.titulo}`, tag:tipoDe(p.tipo)[0], detalle:'La pieza ya está lista en tu carpeta, con su copy.'})); }
   const orden = x => x.fecha==='ahora' ? '' : x.fecha;
   return t.sort((a,b) => orden(a)<orden(b) ? -1 : orden(a)>orden(b) ? 1 : 0);
 }
@@ -537,25 +544,17 @@ function quincenas(P){
   }).sort((a,b)=>a.ini-b.ini);
 }
 
-/* La quincena en la que estamos trabajando:
-   - si la quincena de hoy todavía no llegó a Entrega, es esa;
-   - si ya está en Entrega o Publicación, el equipo trabaja en la que viene.
-     Si la que viene casi no tiene piezas cargadas (menos de la mitad que la de hoy), está en Etapa 1. */
-function quincenaDeTrabajo(P){
-  const Q = quincenas(P);
-  const ini = new Date(HOY.getFullYear(), HOY.getMonth(), HOY.getDate()<=15?1:16);
-  const sigIni = HOY.getDate()<=15 ? new Date(HOY.getFullYear(), HOY.getMonth(), 16) : new Date(HOY.getFullYear(), HOY.getMonth()+1, 1);
-  const actual = Q.find(q => +q.ini === +ini);
-  if(actual && actual.etapa < 4) return {q:actual, etapa:actual.etapa};
-  let sig = Q.find(q => +q.ini === +sigIni);
-  if(!sig){ const fin = sigIni.getDate()===1 ? new Date(sigIni.getFullYear(), sigIni.getMonth(), 15) : new Date(sigIni.getFullYear(), sigIni.getMonth()+1, 0);
-    sig = {ini:sigIni, fin, piezas:[], etapa:1, nombre:(sigIni.getDate()===1?'1':'16')+' al '+fin.getDate()+' de '+MESES[sigIni.getMonth()]}; }
-  const ref = actual ? actual.piezas.length : 0;
-  const incompleta = sig.piezas.length < Math.max(3, Math.ceil(ref/2));
-  return {q:sig, etapa: incompleta ? 1 : sig.etapa};
+/* El contenido en el que estamos trabajando: lo que todavía no se publicó y está en revisión o edición,
+   dure lo que dure la tanda. Si no queda nada ahí, es lo que está en entrega; y si tampoco, estamos ideando lo que sigue. */
+function enQueEstamos(P){
+  const V = porVenir(P), en = (...e) => V.filter(p => e.includes(p.etapa));
+  const taller = en(2,3);
+  if(taller.length) return {piezas:taller, etapa:Math.min(...taller.map(p=>p.etapa))};
+  if(en(4).length) return {piezas:en(4), etapa:4};
+  return {piezas:[], etapa:1};
 }
 function ahoraHTML(P){
-  const {q, etapa} = quincenaDeTrabajo(P);
+  const q = enQueEstamos(P), etapa = q.etapa;
   const vos = D.quienPublica==='vos';
   const E = {
     1:['Creación de la estrategia','La armamos nosotras.','(Podés mandarnos un brainstorming con ideas o temas que te gustaría tocar.)'],
@@ -567,19 +566,18 @@ function ahoraHTML(P){
   // Lo que falta de la clienta se dice en el cartel, y una quincena puede tener ideas por aprobar y piezas en edición a la vez
   const cuantas = e => q.piezas.filter(p=>p.etapa===e).length;
   const mezcla = etapa===2 && cuantas(3) > 0;
-  const enEsta = videosQueFaltan(q.piezas).length, enTotal = videosQueFaltan(P).length;
+  const vid = q.piezas.filter(p=>queFalta(p)==='video').length, fot = q.piezas.filter(p=>queFalta(p)==='fotos').length, falta = vid + fot;
   if(mezcla){
     nom = 'Tu revisión y edición';
     quien = `Te toca aprobar ${plural(cuantas(2),'idea','ideas')}. Nosotras ya estamos con ${plural(cuantas(3),'pieza','piezas')} en edición.`;
   }
-  if((etapa===3 || mezcla) && enTotal){
-    if(!mezcla) quien = 'La hacemos nosotras, y necesitamos tus videos.';
-    nota = enEsta ? `${enEsta===1?'Nos falta 1 video tuyo':`Nos faltan ${enEsta} videos tuyos`} para editar los reels de esta quincena.`
-      : `${enTotal===1?'Nos falta 1 video tuyo':`Nos faltan ${enTotal} videos tuyos`} para los reels que vienen.`;
+  if(falta){
+    if(!mezcla) quien = 'La hacemos nosotras, y necesitamos tu material.';
+    nota = `Nos falta${falta===1?'':'n'} ${[vid?plural(vid,'video','videos'):'', fot?`fotos para ${plural(fot,'pieza','piezas')}`:''].filter(Boolean).join(' y ')}. Mirá la lista de abajo.`;
   }
-  const PASOS = [['Estrategia','nosotras'],['Tu revisión','vos'],['Edición', enEsta && (etapa===3||mezcla) ? 'nosotras, con tus videos' : 'nosotras'],['Entrega','vos'],['Publicación', vos?'vos':'nosotras']];
+  const PASOS = [['Estrategia','nosotras'],['Tu revisión','vos'],['Edición', falta ? 'nosotras, con tu material' : 'nosotras'],['Entrega','vos'],['Publicación', vos?'vos':'nosotras']];
   return `<div class="ahora" role="status">
-    <div class="lab">Quincena del ${q.nombre} · en qué etapa estamos</div>
+    <div class="lab">${q.piezas.length?`Contenido del ${rango(q.piezas)}`:"Próximo contenido"} · en qué etapa estamos</div>
     <div class="etapa">${mezcla?'Etapas 2 y 3':`Etapa ${etapa}`} · ${nom}</div>
     <div class="quien">${quien}</div>${nota?`<div class="nota">${nota}</div>`:''}
     <div class="pasos">${PASOS.map((p,i)=>`<div class="paso ${i+1<etapa?'done':i+1===etapa||(mezcla&&i===2)?'now':''}">${i+1}. ${p[0]}<span>${p[1]}</span></div>`).join('')}</div>
