@@ -40,17 +40,8 @@
   .barras{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;height:124px;margin-top:10px;position:relative}
   .barras button{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;font-size:12px;font-weight:600;border-radius:8px} .barras i{width:18px;border-radius:9px;background:var(--marino);min-height:4px} .barras .hoy i{background:#000} .barras b{font-size:13px}
 
-  .par{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:0;margin-top:26px} .tit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px} .par .tit:nth-child(2){padding-left:18px}
-  .lista{list-style:none;margin:0;padding:0;display:grid;gap:8px;align-content:start}
-  .lista button{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:11px;align-items:center;width:calc(100% - 12px);background:var(--crema-o);border-radius:16px;padding:11px 13px} .lista button:hover{background:#ded5cd}
-  .lista .ini{width:36px;height:36px;font-size:13px;background:#fff} .lista b{display:block;color:var(--negro);font-size:15px;line-height:1.25} .lista .res{display:block;font-size:12.5px;color:var(--suave);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .lista button[aria-pressed=true]{background:var(--celeste-c);width:100%;border-radius:16px 0 0 16px} 
   .pil{display:inline-block;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:700;background:#fff;color:var(--marino);white-space:nowrap} .pil.ya{background:#000;color:#fff} .pil.az{background:var(--azul);color:#fff}
-  .detalle{background:var(--celeste-c);border-radius:0 18px 18px 18px;padding:18px 20px;min-height:100%;scroll-margin-top:12px} .detalle.solo{border-radius:18px}
-  .cabeza{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap} .cabeza h3{font-size:19px;color:var(--negro)} .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;font-size:13px;font-weight:700}
-  .detalle h4{margin:18px 0 7px;font-size:13px;font-weight:700;color:var(--negro)}
-  .hacer{list-style:none;margin:0;padding:0;display:grid;gap:7px} .hacer li{background:#fff;border-radius:12px;padding:9px 12px;color:var(--negro)} .hacer .chico{display:block;color:var(--suave)} .hacer .tarde{color:#000;font-weight:700}
-  .hacer .pausa{background:none;border:1.5px dashed var(--celeste);color:var(--marino)}
+  .links{display:flex;flex-wrap:wrap;gap:6px 14px;margin:4px 0 0;font-size:13px;font-weight:700}
   .vias{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:0;padding:0;list-style:none} .vias li{border-radius:10px;padding:7px 3px;text-align:center;font-size:11.5px;line-height:1.15;font-weight:600;color:var(--suave);background:rgba(255,255,255,.45)} .vias b{display:block;font-size:17px;line-height:1.2} .vias .si{background:var(--marino);color:#fff}
   .frase{margin:8px 0 0;font-size:13px} .simple{margin:0;padding:0;list-style:none;display:grid;gap:5px} .simple b{color:var(--negro)}
   .est{font-weight:700} details{margin-top:14px} summary{cursor:pointer;font-weight:700;color:var(--azul);font-size:13px} .piezas{overflow-x:auto;margin-top:6px} table{border-collapse:collapse;width:100%;font-size:12.5px;min-width:400px} td,th{text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid #bccde4;vertical-align:top}
@@ -66,8 +57,20 @@
   @media (max-width:1240px){.marco{grid-template-columns:180px minmax(0,1fr);gap:22px}.agenda{grid-column:2;display:grid;grid-template-columns:300px 1fr;gap:26px}}
   @media (max-width:1240px) and (min-width:821px){.agenda{border-top:2px solid var(--crema-o);padding-top:18px}}
   @media (max-width:820px){.marco{display:flex;flex-direction:column;margin:0;width:100%;border:0;border-radius:0;padding:12px;gap:18px}.lado{position:static;align-self:stretch;min-height:0;padding:16px 10px;border-radius:18px}.lado img{margin-bottom:14px}.lado .escritorio{display:none}.lado h2{display:none}.lado nav{display:flex;gap:6px}.lado nav button{justify-content:center}
-    .centro{display:contents}.saludo{order:1}.cartas{display:contents}.c1{order:2;min-height:0}.centro>.par{order:3}.agenda{order:4;display:block}.c2,.c3,.c4{order:5}.centro>.revisar{order:6;margin-top:0}.lado{order:0}
-    .par{grid-template-columns:1fr;margin-top:0}.par .tit:nth-child(2){order:3;padding:0;margin-top:22px}.par .detalle{order:4;border-radius:18px}.lista button,.lista button[aria-pressed=true]{width:100%;border-radius:16px}.revisar li{grid-template-columns:1fr;gap:0}.intro{margin-bottom:0}}
+    .centro{display:contents}.saludo{order:1}.cartas{display:contents}.c1{order:2;min-height:0}.agenda{order:4;display:block}.c2,.c3,.c4{order:5}.lado{order:0}
+    .revisar li{grid-template-columns:1fr;gap:0}.intro{margin-bottom:0}}
+  .bloque{margin-top:26px;scroll-margin-top:12px} .bloque>h2{margin-bottom:4px} .bloque>p{margin:0 0 12px;color:var(--suave)}
+  .tareas{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px} .tareas>li{display:grid;grid-template-columns:36px 150px minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--crema-o);border-radius:16px;padding:12px 14px}
+  .tareas .ini{width:36px;height:36px;font-size:12px;background:#fff} .tareas>li>b{color:var(--negro);font-size:15px;line-height:1.25;padding-top:8px} .tareas .pil{margin-top:6px}
+  .tareas ul{list-style:none;margin:0;padding:7px 0 0;display:grid;gap:5px;color:var(--negro)} .tareas ul .suave{font-size:13px} .tareas .tarde{color:#000;font-weight:700} .tareas .vacia{display:block;color:var(--suave)}
+  .ancho{grid-column:2/-1;min-width:0} .ancho .bloque{margin-top:0} .lado{grid-row:1/span 3} .clientas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px} .cli{background:var(--celeste-c);border-radius:18px;overflow:hidden;scroll-margin-top:12px;display:flex;flex-direction:column}
+  .cli header{background:var(--marino);color:#fff;padding:14px 18px 16px} .cli h3{font-size:18px;line-height:1.2} .cli .arriba{display:flex;justify-content:space-between;gap:10px;align-items:baseline} .cli .pk{font-size:12.5px;font-weight:600;color:#c3d1e3;white-space:nowrap}
+  .cli .et{font-size:21px;line-height:1.2;font-weight:700;margin:12px 0 2px} .cli header p{margin:0;font-size:13.5px;color:#dbe6f5}
+  .cli .cuerpo{padding:14px 18px 16px;display:flex;flex-direction:column;flex:1} .cli .vias li.ahora{background:var(--azul);color:#fff} .cli .vias li{background:rgba(255,255,255,.55)} .cli .vias .si:not(.ahora){background:#fff;color:var(--negro)} .cli .vias .no{opacity:.75}
+  .cli dl{margin:14px 0 0;display:grid;gap:9px} .cli dl div{display:grid;grid-template-columns:60px minmax(0,1fr);gap:10px} .cli dt{font-size:13px;font-weight:700;color:var(--suave)} .cli dd{margin:0;color:var(--negro)} .cli dd .suave{font-size:13px} .cli .pie{margin-top:auto;padding-top:6px} .cli .links{margin-top:12px}
+  @media (max-width:1240px){.clientas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:1100px) and (min-width:821px){.tareas>li{grid-template-columns:36px minmax(0,1fr) auto}.tareas ul{grid-column:2/-1;grid-row:2;padding:0}}
+  @media (max-width:820px){.centro>.t{order:3;margin-top:0}.ancho{display:contents}.k{order:4}.agenda{order:5}.c2,.c3,.c4{order:6}.revisar{order:7;margin-top:0}.clientas{grid-template-columns:minmax(0,1fr)}.tareas>li{grid-template-columns:36px minmax(0,1fr) auto}.tareas ul{grid-column:1/-1;grid-row:2;padding:0}}
 </style>
 </head>
 <body>
@@ -178,7 +181,7 @@ function estado(p, c){
   return ['no', p.etapa===2 ? 'Falta que apruebe la idea' : ETAPAS[p.etapa]];
 }
 
-let CL = [], RO = null, ROERR = false, QUIEN = 'Ro', SEL = '', DIA = HOY, MES = HOY.slice(0,7), abierto = false;
+let CL = [], RO = null, ROERR = false, QUIEN = 'Ro', DIA = HOY, MES = HOY.slice(0,7), abiertos = new Set();
 try { const q = localStorage.getItem('quien'); if(/^(Ro|Lu|Cande)$/.test(q)) QUIEN = q; } catch {}
 const mayus = s => s[0].toUpperCase()+s.slice(1);
 const iniciales = n => n.split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase();
@@ -189,9 +192,24 @@ const porSticker = p => mayus(p.horario.toLowerCase());
 // Un renglón de la columna Rocio, separado en frases para leerlo más fácil
 const frases = t => t.split(/\n+|(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÑ¿¡])/).map(x=>x.trim()).filter(Boolean);
 
+// En qué estamos: la misma regla que el cartel de arriba del panel de cada clienta
+function rango(L){
+  const F = L.map(p=>p.fecha).sort(), a = parse(F[0]), b = parse(F[F.length-1]);
+  if(+a===+b) return a.getDate()+' de '+MESES[a.getMonth()];
+  return a.getDate()+(a.getMonth()===b.getMonth()?'':' de '+MESES[a.getMonth()])+' al '+b.getDate()+' de '+MESES[b.getMonth()];
+}
+function enQueEsta(m){
+  const en = (...e) => m.V.filter(p=>e.includes(p.etapa)), taller = en(2,3), entrega = en(4), n2 = en(2).length, n3 = en(3).length;
+  const L = taller.length ? taller : entrega, etapa = taller.length ? (n2 ? 2 : 3) : entrega.length ? 4 : 1, mezcla = n2 && n3;
+  const edicion = [m.hechas&&plural(m.hechas,'hecha','hechas'),m.hacer&&m.hacer+' por hacer',m.sueltas&&m.sueltas+' sin tarea asignada',m.espera&&plural(m.espera,'espera','esperan')+' material de ella'].filter(Boolean).join(', ');
+  return {etapa, mezcla, sobre: L.length ? 'Contenido del '+rango(L) : 'Próximo contenido',
+    nombre: mezcla ? 'Etapas 2 y 3: revisión y edición' : 'Etapa '+etapa+': '+['','Estrategia','La revisa la clienta','Edición','Entrega'][etapa],
+    como: mezcla ? plural(n2,'idea','ideas')+' por aprobar. En edición: '+edicion : etapa===3 ? mayus(edicion) : etapa===2 ? 'Tiene que aprobar '+plural(n2,'idea','ideas') : etapa===4 ? plural(L.length,'pieza entregada','piezas entregadas') : 'Toca armar lo que sigue'};
+}
+
 function render(){
   const foco = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : '';
-  const L = CL.filter(x=>x.resumen).map(x=>({x, c:x.resumen, m:mirar(x.resumen)})), cargando = CL.some(x=>!x.resumen && !x.error), de = s => L.find(z=>z.x.sigla===s);
+  const L = CL.filter(x=>x.resumen).map(x=>({x, c:x.resumen, m:mirar(x.resumen)})), cargando = CL.some(x=>!x.resumen && !x.error);
   const link = (u,t) => /^https:\/\//.test(u||'') ? '<a href="'+esc(u)+'" target="_blank" rel="noopener">'+t+'</a>' : '';
   const ini = (n,k,s) => '<span class="ini '+(k||'')+'" aria-hidden="true">'+esc(s||iniciales(n))+'</span>';
 
@@ -200,8 +218,6 @@ function render(){
   if(QUIEN==='Ro') filas = (RO||[]).map((t,i)=>({k:t.sigla||'x'+i, s:t.sigla, nombre:t.nombre, res:frases(t.texto)[0], f:t.entrega, pil:t.entrega?'Entrega '+dm(t.entrega):'', ya:t.entrega&&t.entrega<=HOY, t}));
   else filas = L.map(({x,c,m})=>({x,c,T:m.nos.filter(t=>t.quien===QUIEN)})).filter(z=>z.T.length).map(({x,c,T})=>{ const A = T.filter(t=>!t.espera), n = A.reduce((s,t)=>s+(t.n||0),0), f = min(A.map(t=>/^\d{4}/.test(t.f)?t.f:'')); return {k:x.sigla, s:x.sigla, nombre:c.nombre, res:A.length?A.map(t=>t.que).join(', '):T[0].que, f:f||'9', pil: !n ? 'En pausa' : f ? (f<HOY?'Era ':'Para ')+dm(f) : plural(n,'tarea','tareas'), ya:n&&f&&f<=HOY, n, T}; });
   filas.sort((a,b)=>(a.f||'9')<(b.f||'9')?-1:(a.f||'9')>(b.f||'9')?1:0);
-  if(!SEL || !(filas.some(z=>z.k===SEL) || CL.some(z=>z.sigla===SEL))) SEL = filas.length ? filas[0].k : CL.length ? CL[0].sigla : '';
-  const fila = filas.find(z=>z.k===SEL), sel = de(SEL);
 
   // --- Lo que sale cada día ---
   const dias = {}; const en = f => dias[f] = dias[f] || {mano:[],otras:[],entregas:[]};
@@ -210,15 +226,15 @@ function render(){
   const hoyD = en(HOY), nada = {mano:[],otras:[],entregas:[]};
 
   const lado = '<aside class="lado"><img src="'+LOGO+'" alt="PsicoWork"><h2>Ver lo de</h2><nav aria-label="Equipo">'+['Ro','Lu','Cande'].map(q=>'<button data-k="q-'+q+'" data-q="'+q+'" aria-pressed="'+(q===QUIEN)+'"><span class="ini q-'+q.toLowerCase()+'" aria-hidden="true">'+q[0]+'</span>'+q+'</button>').join('')+'</nav>'+
-    '<div class="escritorio"><h2>Clientas</h2><nav aria-label="Clientas">'+CL.map(x=>'<button data-k="c-'+esc(x.sigla)+'" data-sel="'+esc(x.sigla)+'" aria-pressed="'+(x.sigla===SEL)+'">'+esc(x.resumen?x.resumen.nombre:x.nombre)+'</button>').join('')+'</nav><nav style="margin-top:22px"><a href="#revisar">Para revisar</a></nav></div></aside>';
+    '<div class="escritorio"><h2>Clientas</h2><nav aria-label="Clientas">'+CL.map(x=>'<button data-k="c-'+esc(x.sigla)+'" data-ir="cli-'+esc(x.sigla)+'">'+esc(x.resumen?x.resumen.nombre:x.nombre)+'</button>').join('')+'</nav><nav style="margin-top:22px"><button data-k="rev" data-ir="revisar">Para revisar</button></nav></div></aside>';
 
   // --- Saludo y tarjetas ---
   const h = new Date().getHours(), d = parse(HOY), A = L.flatMap(({c,m})=>m.avisos.map(a=>({c,a})));
   CL.filter(x=>x.error).forEach(x=>A.unshift({c:{nombre:x.nombre},a:{texto:'No pude leer su calendario ahora.'+(x.resumen?' Lo que se ve es la última copia.':'')}}));
   L.filter(z=>z.c.hayTareas===false).slice(0,1).forEach(()=>A.unshift({c:{nombre:'Planilla de Lu y Cande'},a:{texto:'No la pude leer, sus tareas pueden no estar al día.'}}));
-  if(ROERR) A.unshift({c:{nombre:'C/ cliente'},a:{texto:'No pude leer tu columna del Excel ahora.'}});
+  if(ROERR) A.unshift({c:{nombre:'C/ cliente'},a:{texto:'No pude leer la columna Rocio del Excel ahora.'}});
   const saludo = '<div class="saludo"><h1>'+(h<13?'Buen día':h<20?'Buenas tardes':'Buenas noches')+', <em>'+QUIEN+'</em></h1><p class="intro">Hoy es '+['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][d.getDay()]+' '+d.getDate()+' de '+MESES[d.getMonth()]+'. '+
-    (QUIEN==='Ro' ? (hoyD.mano.length?'Tenés '+plural(hoyD.mano.length,'historia para subir','historias para subir')+' en el momento':'No tenés nada para subir en el momento')+' y '+plural(filas.length,'clienta o proyecto','clientas o proyectos')+' con cosas anotadas.' : filas.some(z=>z.n) ? 'Tenés '+plural(filas.reduce((s,z)=>s+(z.n||0),0),'cosa','cosas')+' por hacer.' : 'No tenés nada pendiente en tu hoja.')+(CL.some(x=>x.leyendo)?' <span role="status">Actualizando…</span>':'')+'</p></div>';
+    (QUIEN==='Ro' ? (hoyD.mano.length?'Tenés '+plural(hoyD.mano.length,'historia para subir','historias para subir')+' en el momento':'No tenés nada para subir en el momento')+' '+(filas.length ? 'y '+plural(filas.length,'clienta o proyecto','clientas o proyectos')+' con cosas anotadas.' : 'hoy.') : filas.some(z=>z.n) ? 'Tenés '+plural(filas.reduce((s,z)=>s+(z.n||0),0),'cosa','cosas')+' por hacer.' : 'No tenés nada pendiente en tu hoja.')+(CL.some(x=>x.leyendo)?' <span role="status">Actualizando…</span>':'')+'</p></div>';
   const forma = {estrella:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0Z"/></svg>', circulo:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><circle cx="50" cy="50" r="50"/></svg>', arco:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M0 100V50a50 50 0 0 1 100 0v50H72V50a22 22 0 0 0-44 0v50Z"/></svg>', cruz:'<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="M33 0h34v33h33v34H67v33H33V67H0V33h33Z"/></svg>'};
   const num = P => '<div class="nums">'+P.map(([n,t])=>'<div><b>'+n+'</b><span>'+t+'</span></div>').join('')+'</div>', suma = k => L.reduce((s,z)=>s+z.m[k],0);
   const prox = Object.keys(dias).filter(f=>f>HOY && dias[f].mano.length).sort()[0];
@@ -231,22 +247,27 @@ function render(){
     '<section class="carta c3">'+forma.arco+'<h2>En edición</h2>'+num([[suma('hechas'),'hechas, falta entregar'],[suma('hacer'),'por hacer']])+'</section>'+
     '<section class="carta c4">'+forma.cruz+'<h2>Esperamos de las clientas</h2>'+num([[suma('vid'),suma('vid')===1?'video':'videos'],[suma('fot'),'piezas que esperan fotos'],[suma('ideas'),suma('ideas')===1?'idea por aprobar':'ideas por aprobar'],[suma('rev'),'entregas por revisar']].filter(x=>x[0]))+(suma('vid')+suma('fot')+suma('ideas')+suma('rev')?'':'<p>'+(cargando?'Leyendo…':'Nada por ahora.')+'</p>')+'</section></div>';
 
-  // --- Lista y detalle ---
-  const lista = '<ul class="lista">'+(filas.map(z=>'<li><button data-k="f-'+esc(z.k)+'" data-sel="'+esc(z.k)+'" aria-pressed="'+(z.k===SEL)+'">'+ini(z.nombre,'',z.s)+'<span style="min-width:0"><b>'+esc(z.nombre)+'</b><span class="res">'+esc(z.res)+'</span></span>'+(z.pil?'<span class="pil'+(z.ya?' ya':'')+'">'+esc(z.pil)+'</span>':'<span></span>')+'</button></li>').join('') || '<li class="suave">'+(cargando||RO===null?'Leyendo…':'No hay nada anotado.')+'</li>')+'</ul>';
-  let det = '';
-  if(sel || fila){
-    const c = sel&&sel.c, m = sel&&sel.m, nombre = c?c.nombre:fila.nombre;
-    const mio = !fila ? '<li>Nada anotado para '+QUIEN+'.</li>' : QUIEN==='Ro' ? frases(fila.t.texto).map(x=>'<li>'+esc(x)+'</li>').join('') : fila.T.map(t=>'<li class="'+(t.espera?'pausa':'')+'">'+esc(t.que)+(t.cuando?'<span class="chico'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</li>').join('');
-    const subo = QUIEN==='Ro'&&c ? c.piezas.filter(p=>subeRo(p,c)&&p.fecha>=HOY).slice(0,4) : [];
-    det = '<div class="cabeza"><div><h3>'+esc(nombre)+'</h3>'+(c?'<div class="chico">Pack '+c.pack+', '+(m.ella?'publica la clienta':'publicamos nosotras')+'</div><div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div>':'')+'</div>'+(fila&&fila.pil?'<span class="pil'+(fila.ya?' ya':'')+'">'+esc(fila.pil)+'</span>':'')+'</div>'+
-      '<h4>Lo que te toca</h4><ul class="hacer">'+mio+'</ul>'+
-      (subo.length?'<h4>Subís en el momento</h4><ul class="simple">'+subo.map(p=>'<li><b>'+esc(mayus(corta(p.fecha)))+'</b> '+esc(linea1(p))+' <span class="suave">('+esc(p.horario.toLowerCase())+')</span></li>').join('')+'</ul>':'')+
-      (c?'<h4>En qué etapa están sus piezas</h4><ol class="vias">'+m.cuenta.map((n,i)=>'<li class="'+(n?'si':'')+'"><b>'+n+'</b>'+['Estrategia','La revisa ella','Edición','Entrega','Lista'][i]+'</li>').join('')+'</ol>'+
-        (m.cuenta[2]?'<p class="frase">En edición: '+[m.hechas&&plural(m.hechas,'hecha','hechas'),m.hacer&&m.hacer+' por hacer',m.espera&&plural(m.espera,'espera material','esperan material')].filter(Boolean).join(', ')+'.</p>':'')+
-        '<h4>Le toca a la clienta</h4><ul class="simple">'+(m.suyo.map(t=>'<li><b>'+esc(t.que)+'</b> <span class="suave">'+esc(t.cuando)+'</span></li>').join('')||'<li class="suave">Nada por ahora.</li>')+'</ul>'+
-        (m.V.length?'<details'+(abierto?' open':'')+'><summary>Ver sus '+plural(m.V.length,'pieza','piezas')+' una por una</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Cómo está</th></tr></thead><tbody>'+m.V.map(p=>'<tr><td>'+esc(corta(p.fecha))+'</td><td>'+esc(linea1(p))+'<br><span class="suave">'+esc(p.tipo)+'</span></td><td class="est">'+esc(estado(p,c)[1])+'</td></tr>').join('')+'</tbody></table></div></details>':''):'');
-  }
-  const par = '<div class="par"><div class="tit"><h2>'+(QUIEN==='Ro'?'Lo que tenés que hacer':'Tus tareas')+'</h2></div><div class="tit"><h2>Detalle</h2></div>'+lista+'<section class="detalle'+(fila?'':' solo')+'" id="detalle" tabindex="-1">'+det+'</section></div>';
+  // --- Lo que le toca a quien mira ---
+  const tareas = '<section class="bloque t" id="tareas"><h2>'+(QUIEN==='Ro'?'Lo que tenés que hacer':'Tus tareas')+'</h2><ul class="tareas">'+(filas.map(z=>'<li id="f-'+esc(z.k)+'" tabindex="-1">'+ini(z.nombre,'',z.s)+'<b>'+esc(z.nombre)+'</b><ul>'+
+    (QUIEN==='Ro' ? frases(z.t.texto).map(x=>'<li>'+esc(x)+'</li>').join('') : z.T.map(t=>'<li>'+esc(t.que)+(t.cuando?' <span class="suave'+(t.tarde?' tarde':'')+'">'+esc(t.cuando)+'</span>':'')+'</li>').join(''))+'</ul>'+
+    (z.pil?'<span class="pil'+(z.ya?' ya':'')+'">'+esc(z.pil)+'</span>':'<span></span>')+'</li>').join('') || '<li class="vacia">'+(cargando||(QUIEN==='Ro'&&RO===null)?'Leyendo…':QUIEN==='Ro'&&ROERR?'Todavía no puedo leer tu columna del Excel.':'No tenés nada pendiente.')+'</li>')+'</ul></section>';
+
+  // --- En qué está cada clienta: un cuadrado por cada una, igual para las tres ---
+  const cuadro = x => {
+    const z = L.find(z=>z.x===x), cab = (n,k,r) => '<article class="cli" id="cli-'+esc(x.sigla)+'" tabindex="-1"><header><div class="arriba"><h3>'+esc(n)+'</h3>'+k+'</div>'+r+'</header>';
+    if(!z) return cab(x.nombre,'','<p>'+(x.error?'No pude leer su calendario ahora.':'Leyendo…')+'</p>')+'</article>';
+    const {c,m} = z, e = enQueEsta(m), px = m.V[0], ro = (RO||[]).filter(t=>t.sigla===x.sigla);
+    const de = q => m.nos.filter(t=>t.quien===q).map(t=>esc(t.que)+(t.cuando&&!t.espera?' <span class="suave">'+esc(t.cuando.toLowerCase())+'</span>':'')).join('<br>');
+    const fila = (t,d) => d ? '<div><dt>'+t+'</dt><dd>'+d+'</dd></div>' : '';
+    return cab(c.nombre,'<span class="pk">Pack '+c.pack+'</span>','<div class="et">'+e.nombre+'</div><p>'+e.sobre+'</p><p>'+esc(e.como)+'</p>')+'<div class="cuerpo">'+
+      '<ol class="vias" aria-label="Piezas en cada etapa">'+m.cuenta.map((n,i)=>'<li class="'+(n?'si':'no')+(i+1===e.etapa||(e.mezcla&&i===2)?' ahora':'')+'"><b>'+n+'</b>'+['Estrategia','La revisa','Edición','Entrega','Lista'][i]+'</li>').join('')+'</ol><dl>'+
+      fila('Próxima', px ? esc(linea1(px))+' <span class="suave">'+esc(corta(px.fecha))+', '+esc(estado(px,c)[1].replace(/^./,x=>x.toLowerCase()))+'</span>' : 'No hay nada cargado')+
+      fila('Ella', m.suyo.map(t=>esc(t.que)+(t.cuando?' <span class="suave">'+esc(t.cuando.toLowerCase())+'</span>':'')).join('<br>') || '<span class="suave">Nada por ahora</span>')+
+      fila('Ro', ro.map(t=>esc(t.texto)).join('<br>'))+fila('Lu',de('Lu'))+fila('Cande',de('Cande'))+'</dl><div class="pie">'+
+      (m.V.length?'<details data-det="'+esc(x.sigla)+'"'+(abiertos.has(x.sigla)?' open':'')+'><summary>Ver sus '+plural(m.V.length,'pieza','piezas')+'</summary><div class="piezas"><table><thead><tr><th>Sale</th><th>Pieza</th><th>Cómo está</th></tr></thead><tbody>'+m.V.map(p=>'<tr><td>'+esc(corta(p.fecha))+'</td><td>'+esc(linea1(p))+'<br><span class="suave">'+esc(p.tipo)+'</span></td><td class="est">'+esc(estado(p,c)[1])+'</td></tr>').join('')+'</tbody></table></div></details>':'')+
+      '<div class="links">'+link(c.calendario,'Calendario')+link(c.panel,'Su panel')+link(c.carpeta,'Carpeta')+'</div></div></div></article>';
+  };
+  const clientas = '<section class="bloque k" id="clientas"><h2>En qué está cada clienta</h2><p>Se actualiza solo con el calendario de cada una.</p><div class="clientas">'+CL.map(cuadro).join('')+'</div></section>';
 
   // --- Calendario y el día elegido ---
   const [a,ms] = MES.split('-').map(Number), prim = (new Date(a,ms-1,1).getDay()+6)%7, cant = new Date(a,ms,0).getDate();
@@ -254,17 +275,17 @@ function render(){
     Array.from({length:cant},(_,i)=>{ const f = MES+'-'+String(i+1).padStart(2,'0'), z = dias[f]||nada, t = [z.mano.length&&plural(z.mano.length,'para subir en el momento','para subir en el momento'),z.entregas.length&&plural(z.entregas.length,'entrega','entregas'),z.otras.length&&plural(z.otras.length,'publicación','publicaciones')].filter(Boolean).join(', '); return '<button data-k="d-'+f+'" data-dia="'+f+'" class="'+(f===HOY?'hoy':'')+'" aria-pressed="'+(f===DIA)+'" aria-label="'+(i+1)+(t?', '+t:'')+'">'+(i+1)+'<i>'+(z.mano.length?'<u class="m"></u>':'')+(z.entregas.length?'<u class="e"></u>':'')+(z.otras.length?'<u></u>':'')+'</i></button>'; }).join('')+
     '</div><div class="claves"><span><u style="background:var(--azul)"></u>En el momento</span><span><u style="background:#000"></u>Entrega</span><span><u style="background:var(--celeste)"></u>Publicación</span></div>';
   const z = dias[DIA]||nada, dd = parse(DIA);
-  const ev = (cl,s,arr,b,ab) => '<button class="ev '+cl+'" data-k="e-'+esc(s+arr+b)+'" data-sel="'+esc(s)+'"><small>'+esc(arr)+'</small><b>'+esc(b)+'</b><small>'+esc(ab)+'</small></button>';
+  const ev = (cl,s,arr,b,ab) => '<button class="ev '+cl+'" data-k="e-'+esc(s+arr+b)+'" data-ir="'+esc(s)+'"><small>'+esc(arr)+'</small><b>'+esc(b)+'</b><small>'+esc(ab)+'</small></button>';
   const dia = '<div><h2>'+(DIA===HOY?'Hoy':mayus(['domingo','lunes','martes','miércoles','jueves','viernes','sábado'][dd.getDay()]))+', '+dd.getDate()+' de '+MESES[dd.getMonth()]+'</h2><div class="dia">'+
-    z.mano.map(({p,c})=>ev('mano',c.sigla,DIA<HOY?'Se subía en el momento':QUIEN==='Ro'?'Lo subís vos':'Lo sube Ro',linea1(p),c.nombre+' · '+p.horario.toLowerCase())).join('')+
-    z.entregas.map(t=>ev('ent',t.sigla||'x'+RO.indexOf(t),'Entrega',t.nombre,frases(t.texto)[0])).join('')+
-    z.otras.map(({p,c})=>ev('',c.sigla,c.nombre+' · '+p.tipo.toLowerCase(),linea1(p),estado(p,c)[1])).join('')+
+    z.mano.map(({p,c})=>ev('mano','cli-'+c.sigla,DIA<HOY?'Se subía en el momento':QUIEN==='Ro'?'Lo subís vos':'Lo sube Ro',linea1(p),c.nombre+' · '+p.horario.toLowerCase())).join('')+
+    z.entregas.map(t=>ev('ent',t.sigla?'cli-'+t.sigla:'f-x'+RO.indexOf(t),'Entrega',t.nombre,frases(t.texto)[0])).join('')+
+    z.otras.map(({p,c})=>ev('','cli-'+c.sigla,c.nombre+' · '+p.tipo.toLowerCase(),linea1(p),estado(p,c)[1])).join('')+
     (z.mano.length+z.entregas.length+z.otras.length?'':'<p class="suave" style="margin:0">'+(cargando?'Leyendo…':'No sale nada este día.')+'</p>')+'</div></div>';
 
-  const revisar = '<section class="revisar" id="revisar"><h2>Para revisar</h2><ul>'+(A.map(({c,a})=>'<li><b>'+esc(c.nombre)+'</b><span>'+esc(a.texto)+'</span></li>').join('')||'<li class="suave" style="display:block">'+(cargando?'Leyendo…':'Todo en orden por ahora.')+'</li>')+'</ul></section>';
+  const revisar = '<section class="revisar" id="revisar" tabindex="-1"><h2>Para revisar</h2><ul>'+(A.map(({c,a})=>'<li><b>'+esc(c.nombre)+'</b><span>'+esc(a.texto)+'</span></li>').join('')||'<li class="suave" style="display:block">'+(cargando?'Leyendo…':'Todo en orden por ahora.')+'</li>')+'</ul></section>';
   const y = scrollY;
-  document.getElementById('app').innerHTML = lado+'<main class="centro">'+saludo+cartas+par+revisar+'</main><aside class="agenda" aria-label="Calendario"><div>'+cal+'</div>'+dia+'</aside>';
-  const dt = document.querySelector('details'); if(dt) dt.addEventListener('toggle',()=>{ abierto = dt.open; });
+  document.getElementById('app').innerHTML = lado+'<main class="centro">'+saludo+cartas+tareas+'</main><aside class="agenda" aria-label="Calendario"><div>'+cal+'</div>'+dia+'</aside><div class="ancho">'+clientas+revisar+'</div>';
+  document.querySelectorAll('[data-det]').forEach(d=>d.addEventListener('toggle',()=>abiertos[d.open?'add':'delete'](d.dataset.det)));
   scrollTo({top:y,behavior:'instant'});
   if(foco){ const b = document.querySelector('[data-k="'+CSS.escape(foco)+'"]'); if(b) b.focus({preventScroll:true}); }
 }
@@ -272,12 +293,15 @@ function render(){
 document.getElementById('app').addEventListener('click', e => {
   const b = e.target.closest('button'); if(!b) return;
   const s = b.dataset;
-  if(s.q){ QUIEN = s.q; SEL = ''; try { localStorage.setItem('quien', QUIEN); } catch {} }
+  if(s.q){ QUIEN = s.q; try { localStorage.setItem('quien', QUIEN); } catch {} }
   else if(s.dia){ DIA = s.dia; MES = DIA.slice(0,7); }
   else if(s.mes){ const [a,m] = MES.split('-').map(Number); MES = iso(new Date(a, m-1+Number(s.mes), 1)).slice(0,7); }
-  else if('sel' in s){ SEL = s.sel; if(QUIEN!=='Ro' && s.sel[0]==='x' && !CL.some(x=>x.sigla===s.sel)) QUIEN = 'Ro'; }
+  else if(s.ir){
+    if(s.ir.startsWith('f-') && QUIEN !== 'Ro'){ QUIEN = 'Ro'; render(); }
+    const t = document.getElementById(s.ir); if(t){ t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); t.focus({preventScroll:true}); }
+    return;
+  }
   render();
-  if('sel' in s && innerWidth <= 820) document.getElementById('detalle').scrollIntoView();
 });
 
 // Muestra la última copia guardada y después relee cada calendario
