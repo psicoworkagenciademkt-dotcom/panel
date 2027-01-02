@@ -138,6 +138,7 @@
   .chart h3{font-size:14px;font-weight:600;margin:0}
   .chart .last{font-family:"Bodoni Moda",Georgia,serif;font-size:28px;line-height:1.1;margin-top:2px}
   .chart .delta{font-size:13px;color:var(--muted)}
+  .notas{background:var(--white);margin-bottom:14px} .notas h3{font-size:14px;font-weight:600;margin:0} .notas p{margin:8px 0 0;font-size:14px;line-height:1.5;max-width:75ch}
   .chart svg{width:100%;height:auto;display:block;margin-top:8px;overflow:visible}
   .tip{position:fixed;pointer-events:none;background:var(--navy-deep);color:var(--white);font-size:12px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .12s;z-index:9;white-space:nowrap}
   table{border-collapse:collapse;width:100%;font-size:14px}
@@ -431,6 +432,7 @@ function render(){
       <section id="resultados">
         <div class="sec-head"><div><h2>Resultados mes a mes</h2><div class="sub">Datos de Instagram que cargamos al cerrar cada mes.</div></div>
           ${ultimoInforme()?`<a class="btn" href="${esc(ultimoInforme())}" target="_blank">Ver el último informe ↗</a>`:''}</div>
+        ${notasHTML()}
         <div class="grid g3">${D.metricas.columnas.map((c,i)=>chartHTML(c,i)).join('')}</div>
         <details><summary>Ver los números en tabla</summary>
           <div class="card" style="margin-top:10px;overflow:auto;background:var(--white)"><table><thead><tr><th>Mes</th>${D.metricas.columnas.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>
@@ -638,6 +640,12 @@ function calHTML(P){
 }
 
 function ultimoInforme(){ const f=D.metricas.filas.slice().reverse().find(f=>f.informe); return f? f.informe : (D.balancesUrl||''); }
+
+// Promociones pagas y otras aclaraciones de los últimos meses: explican las subas y bajas
+function notasHTML(){
+  const N = D.metricas.filas.slice(-4).filter(f=>f.nota).reverse();
+  return N.length ? `<div class="card notas"><h3>Para leer estos números</h3>${N.map(f=>`<p><b>${esc(f.mes)}.</b> ${esc(f.nota)}</p>`).join('')}</div>` : '';
+}
 
 function chartHTML(nombre, i){
   const F = D.metricas.filas.filter(f=>f.valores[i]!=null);
